@@ -92,9 +92,15 @@
 
 ## 下载与安装
 
-仓库内提供了已签名的 release APK：
+### 方式一：GitHub Releases（推荐）
 
-- [`dist/Material-Pomodoro-Timer-1.0.0-release.apk`](dist/Material-Pomodoro-Timer-1.0.0-release.apk)（约 2.2 MB，Android 8.0+）
+前往 [Releases 页面](https://github.com/bsbsdyb/Material-Pomodoro-Timer/releases) 下载最新版已签名 APK：
+
+- [`Material-Pomodoro-Timer-1.0.0-release.apk`](https://github.com/bsbsdyb/Material-Pomodoro-Timer/releases/download/Material-Pomodoro-Timer/Material-Pomodoro-Timer-1.0.0-release.apk)（约 2.2 MB，Android 8.0+）
+
+### 方式二：仓库内副本
+
+- [`dist/Material-Pomodoro-Timer-1.0.0-release.apk`](dist/Material-Pomodoro-Timer-1.0.0-release.apk)（与 Release 附件为同一文件）
 
 安装方式：
 
