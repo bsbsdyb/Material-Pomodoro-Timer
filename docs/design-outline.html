@@ -1,0 +1,2772 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-doc-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<title>番茄专注 · 产品与设计大纲 v1.0</title>
+<style>
+/* ============ Document tokens ============ */
+:root{
+  --doc-bg:#F6F1EC;
+  --doc-surface:#FFFBF8;
+  --doc-surface-2:#EFE7E0;
+  --doc-surface-3:#E6DBD2;
+  --doc-text:#241B18;
+  --doc-muted:#6E5D55;
+  --doc-line:#DED2C9;
+  --doc-line-strong:#C8B7AC;
+  --doc-primary:#9C3D26;
+  --doc-on-primary:#FFFFFF;
+  --doc-primary-container:#FFDAD0;
+  --doc-on-primary-container:#3A0B00;
+  --doc-accent:#2F6B5C;
+  --doc-accent-container:#C4EAE3;
+  --doc-on-accent-container:#01201C;
+  --doc-code:#2A211D;
+  --doc-code-text:#F6EDE7;
+  --font:"Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC","PingFang SC","Microsoft YaHei UI","Microsoft YaHei",Roboto,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:ui-monospace,"SFMono-Regular","Cascadia Mono","Roboto Mono",Consolas,monospace;
+  --shadow-1:0 1px 2px rgba(36,27,24,.06),0 8px 24px rgba(36,27,24,.06);
+  --shadow-2:0 18px 48px rgba(36,27,24,.16),0 2px 6px rgba(36,27,24,.08);
+}
+html[data-doc-theme="dark"]{
+  --doc-bg:#14100E;
+  --doc-surface:#1D1715;
+  --doc-surface-2:#28201D;
+  --doc-surface-3:#332823;
+  --doc-text:#F3E8E2;
+  --doc-muted:#C8B7AF;
+  --doc-line:#3B302C;
+  --doc-line-strong:#54453F;
+  --doc-primary:#FFB4A2;
+  --doc-on-primary:#5A1B0C;
+  --doc-primary-container:#7A2C18;
+  --doc-on-primary-container:#FFDAD0;
+  --doc-accent:#9FD0C7;
+  --doc-accent-container:#154F47;
+  --doc-on-accent-container:#C4EAE3;
+  --doc-code:#0D0A09;
+  --doc-code-text:#F3E8E2;
+  --shadow-1:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);
+  --shadow-2:0 18px 48px rgba(0,0,0,.5),0 2px 6px rgba(0,0,0,.3);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;background:var(--doc-bg);color:var(--doc-text);font-family:var(--font);line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body,.topbar,.hero-art,.decision,.defaults,.info-panel,.stack-card,.accept-panel,.approval-box,.review-panel,.table-wrap{transition:background-color .25s ease,color .25s ease,border-color .25s ease}
+::selection{background:var(--doc-primary-container);color:var(--doc-on-primary-container)}
+:focus-visible{outline:2px solid var(--doc-primary);outline-offset:3px;border-radius:6px}
+a{color:inherit}
+button{font-family:inherit}
+.icon{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none;display:block}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip-link{position:fixed;left:16px;top:-60px;z-index:300;background:var(--doc-primary);color:var(--doc-on-primary);padding:10px 16px;border-radius:10px;text-decoration:none;font-weight:700;font-size:13px;transition:top .15s ease}
+.skip-link:focus{top:12px}
+
+/* ============ Top bar ============ */
+.topbar{position:sticky;top:0;z-index:100;background:var(--doc-bg);border-bottom:1px solid var(--doc-line)}
+.topbar-inner{max-width:1240px;margin:0 auto;padding:0 32px;height:64px;display:flex;align-items:center;gap:18px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--doc-text);font-weight:800;font-size:15px;letter-spacing:.01em;white-space:nowrap;flex:none}
+.brand-mark{width:34px;height:34px;border-radius:11px;background:var(--doc-primary);color:var(--doc-on-primary);display:grid;place-items:center;flex:none}
+.brand-mark .icon{width:20px;height:20px}
+.brand-sub{font-weight:500;font-size:12.5px;color:var(--doc-muted);margin-left:4px}
+.topnav{display:flex;align-items:center;gap:2px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}
+.topnav::-webkit-scrollbar{display:none}
+.topnav a{text-decoration:none;color:var(--doc-muted);font-size:13px;font-weight:600;padding:8px 11px;border-radius:999px;white-space:nowrap;transition:background-color .15s ease,color .15s ease}
+.topnav a:hover{background:var(--doc-surface-2);color:var(--doc-text)}
+.theme-toggle{margin-left:auto;flex:none;display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--doc-line);background:var(--doc-surface);color:var(--doc-text);font-weight:600;font-size:12.5px;cursor:pointer;white-space:nowrap;transition:background-color .15s ease,border-color .15s ease}
+.theme-toggle:hover{background:var(--doc-surface-2)}
+.theme-toggle .icon{width:17px;height:17px}
+
+/* ============ Layout helpers ============ */
+.wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+.eyebrow{font-size:11.5px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:var(--doc-primary);display:flex;align-items:center;flex-wrap:wrap;column-gap:8px;row-gap:4px;margin:0}
+.eyebrow::before{content:"";width:24px;height:2px;border-radius:2px;background:currentColor;flex:none}
+.section{padding:76px 0;border-top:1px solid var(--doc-line)}
+.section-head{display:flex;flex-direction:column;gap:12px;margin-bottom:36px;max-width:780px}
+.section-title{font-size:clamp(30px,4vw,44px);line-height:1.18;letter-spacing:-.03em;margin:0;font-weight:800}
+.section-desc{font-size:15.5px;line-height:1.8;color:var(--doc-muted);margin:0;max-width:740px}
+
+/* ============ Hero ============ */
+.hero{padding:64px 0 72px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:56px;align-items:center}
+.hero h1{font-size:clamp(58px,8vw,98px);line-height:1.02;letter-spacing:-.045em;font-weight:800;margin:18px 0 20px}
+.hero-lead{font-size:18px;line-height:1.8;color:var(--doc-text);max-width:560px;margin:0 0 18px;font-weight:500}
+.hero-sub{font-size:14.5px;line-height:1.8;color:var(--doc-muted);max-width:550px;margin:0 0 28px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:28px}
+.btn-doc{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 22px;border-radius:999px;font-weight:700;font-size:14px;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background-color .15s ease,filter .15s ease,transform .15s ease}
+.btn-doc .icon{width:18px;height:18px}
+.btn-doc.primary{background:var(--doc-primary);color:var(--doc-on-primary)}
+.btn-doc.primary:hover{filter:brightness(1.06)}
+.btn-doc.outlined{border-color:var(--doc-line-strong);color:var(--doc-text);background:transparent}
+.btn-doc.outlined:hover{background:var(--doc-surface-2)}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;font-weight:600;font-size:12.5px;line-height:1.2;background:var(--doc-surface-2);color:var(--doc-muted)}
+.pill.status{background:var(--doc-primary-container);color:var(--doc-on-primary-container)}
+.pill.status .dot{width:7px;height:7px;border-radius:50%;background:var(--doc-primary);flex:none}
+.hero-art{position:relative;background:var(--doc-surface);border:1px solid var(--doc-line);border-radius:36px;padding:16px;display:flex;gap:12px;min-height:440px;box-shadow:var(--shadow-1);overflow:hidden}
+.hero-art::after{content:"360 × 780 dp";position:absolute;right:20px;top:20px;font:700 10.5px var(--mono);letter-spacing:.04em;color:var(--doc-muted);background:var(--doc-surface-2);padding:4px 8px;border-radius:8px}
+.hero-rail{width:88px;border-radius:24px;background:var(--doc-surface-2);position:relative;flex:none}
+.hero-rail-center{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:10px}
+.hr-item{display:flex;flex-direction:column;align-items:center;gap:5px;font-weight:600;font-size:11.5px;color:var(--doc-muted);width:72px}
+.hr-ind{width:52px;height:30px;border-radius:15px;display:grid;place-items:center}
+.hr-ind .icon{width:21px;height:21px}
+.hr-item.active .hr-ind{background:var(--doc-primary-container);color:var(--doc-on-primary-container)}
+.hr-item.active{color:var(--doc-text);font-weight:800}
+.hero-rail-bottom{position:absolute;left:0;right:0;bottom:18px;display:flex;justify-content:center}
+.hero-main{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:34px 8px 20px}
+.hero-ring{width:min(100%,220px);aspect-ratio:1;border-radius:50%;background:conic-gradient(var(--doc-primary) 0 68%,var(--doc-surface-2) 68% 100%);display:grid;place-items:center;position:relative}
+.hero-ring::before{content:"";position:absolute;inset:11px;border-radius:50%;background:var(--doc-surface)}
+.hero-ring-inner{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:4px}
+.hero-time{font:500 46px/1 var(--font);letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+.hero-label{font-weight:700;font-size:11.5px;letter-spacing:.1em;color:var(--doc-muted)}
+.hero-modes{display:flex;gap:3px;padding:4px;border:1px solid var(--doc-line);border-radius:999px;background:var(--doc-surface)}
+.hero-modes span{padding:6px 9px;border-radius:999px;font-weight:600;font-size:11.5px;color:var(--doc-muted);white-space:nowrap}
+.hero-modes span.active{background:var(--doc-primary-container);color:var(--doc-on-primary-container);font-weight:800}
+
+/* ============ Decisions ============ */
+.decision-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.decision{background:var(--doc-surface);border:1px solid var(--doc-line);border-radius:22px;padding:22px 22px 20px;display:flex;flex-direction:column;gap:9px}
+.decision-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.decision-num{font:700 12px var(--mono);letter-spacing:.08em;color:var(--doc-primary)}
+.tag-confirmed{font-weight:700;font-size:11.5px;padding:4px 10px;border-radius:999px;background:var(--doc-accent-container);color:var(--doc-on-accent-container);white-space:nowrap}
+.decision h3{font-size:19px;line-height:1.35;margin:0;letter-spacing:-.01em}
+.decision p{font-size:14px;line-height:1.75;color:var(--doc-muted);margin:0}
+.decision-note{font-size:12.5px;line-height:1.7;color:var(--doc-muted);padding-top:11px;border-top:1px dashed var(--doc-line)}
+.defaults{margin-top:26px;background:var(--doc-surface-2);border-radius:24px;padding:24px 26px}
+.defaults-head{display:flex;align-items:center;gap:9px;margin:0 0 4px;font-size:15px;font-weight:800}
+.defaults-head .icon{width:19px;height:19px;color:var(--doc-primary)}
+.defaults-sub{margin:0;font-size:13.5px;line-height:1.7;color:var(--doc-muted)}
+.defaults-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 30px;margin:18px 0 0;padding:0;list-style:none}
+.defaults-list li{display:flex;gap:10px;font-size:13.5px;line-height:1.7;color:var(--doc-muted)}
+.defaults-list strong{color:var(--doc-text);font-weight:700}
+.letter{flex:none;width:24px;height:24px;margin-top:1px;border-radius:8px;background:var(--doc-surface);border:1px solid var(--doc-line);font:700 11.5px var(--mono);display:grid;place-items:center;color:var(--doc-primary)}
+
+/* ============ Structure ============ */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px;align-items:center}
+.arch{background:var(--doc-surface);border:1px solid var(--doc-line);border-radius:28px;padding:16px;display:flex;min-height:370px;box-shadow:var(--shadow-1);overflow:hidden;position:relative}
+.arch-rail{width:106px;flex:none;background:var(--doc-surface-2);border-radius:20px;position:relative;padding:12px 8px}
+.arch-rail-dim{position:absolute;top:10px;left:0;right:0;text-align:center;font:700 10px var(--mono);color:var(--doc-muted);letter-spacing:.02em}
+.arch-center{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:8px}
+.arch-item{display:flex;flex-direction:column;align-items:center;gap:4px;font-weight:600;font-size:12px;color:var(--doc-muted);width:84px}
+.arch-item .icon{width:21px;height:21px}
+.arch-ind{width:54px;height:30px;border-radius:15px;display:grid;place-items:center}
+.arch-item.active .arch-ind{background:var(--doc-primary-container);color:var(--doc-on-primary-container)}
+.arch-item.active{color:var(--doc-text);font-weight:800}
+.arch-bottom{position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:center}
+.arch-main{flex:1;min-width:0;padding:8px 8px 8px 18px;display:flex;flex-direction:column}
+.arch-topbar{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:700;font-size:13px;color:var(--doc-text);padding-bottom:13px;border-bottom:1px solid var(--doc-line)}
+.arch-dim{font:700 10px var(--mono);color:var(--doc-muted);background:var(--doc-surface-2);padding:3px 7px;border-radius:6px;white-space:nowrap}
+.arch-content{flex:1;display:flex;flex-direction:column;justify-content:center;gap:11px;padding:18px 0}
+.arch-skel{height:11px;border-radius:999px;background:var(--doc-surface-3)}
+.arch-skel.w60{width:60%}.arch-skel.w80{width:80%}
+.arch-seg{height:26px;border-radius:13px;background:var(--doc-surface-2);display:flex;align-items:center;padding:3px;gap:3px}
+.arch-seg span{flex:1;height:20px;border-radius:10px}
+.arch-seg span:first-child{background:var(--doc-primary-container)}
+.arch-ring-small{width:92px;height:92px;border-radius:50%;border:9px solid var(--doc-surface-2);border-top-color:var(--doc-primary);border-right-color:var(--doc-primary);transform:rotate(24deg);align-self:center;margin:2px 0}
+.arch-btn{height:26px;width:80%;border-radius:999px;background:var(--doc-primary);align-self:center}
+.rules-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:18px}
+.rules-list li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;align-items:start}
+.rule-ico{width:30px;height:30px;border-radius:10px;background:var(--doc-primary-container);color:var(--doc-on-primary-container);display:grid;place-items:center;margin-top:1px}
+.rule-ico .icon{width:17px;height:17px}
+.rules-list h4{margin:0 0 3px;font-size:15px;line-height:1.45;font-weight:800}
+.rules-list p{margin:0;font-size:13.5px;line-height:1.72;color:var(--doc-muted)}
+
+/* ============ Page specs ============ */
+.spec-row{display:grid;grid-template-columns:250px minmax(0,1fr);gap:36px;padding:34px 0;border-top:1px solid var(--doc-line)}
+.spec-row:first-of-type{border-top:0;padding-top:0}
+.spec-head{display:flex;flex-direction:column;align-items:flex-start;gap:9px}
+.spec-num{font:700 12px var(--mono);letter-spacing:.09em;color:var(--doc-primary)}
+.spec-head h3{font-size:27px;line-height:1.2;margin:0;letter-spacing:-.025em}
+.spec-purpose{font-size:14px;line-height:1.72;color:var(--doc-muted);margin:0}
+.spec-tag{font-weight:700;font-size:11.5px;padding:4px 10px;border-radius:999px;background:var(--doc-surface-2);color:var(--doc-muted)}
+.spec-body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.spec-col h4{font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--doc-muted);margin:0 0 12px}
+.spec-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:9px}
+.spec-list li{position:relative;padding-left:17px;font-size:13.8px;line-height:1.75;color:var(--doc-text)}
+.spec-list li::before{content:"";position:absolute;left:2px;top:.72em;width:5px;height:5px;border-radius:50%;background:var(--doc-primary)}
+.spec-list code,.info-panel code,.pending-list code,.defaults-list code{font:700 .88em var(--mono);color:var(--doc-primary);background:var(--doc-surface-2);padding:1px 5px;border-radius:5px;white-space:nowrap}
+.defaults-list code{background:var(--doc-surface)}
+.visual-block-head code,.section-desc code{font:700 .9em var(--mono);color:var(--doc-primary)}
+.spec-list.numbered{counter-reset:item}
+.spec-list.numbered li{counter-increment:item;padding-left:26px}
+.spec-list.numbered li::before{content:counter(item);width:18px;height:18px;border-radius:6px;background:var(--doc-surface-2);color:var(--doc-muted);font:700 10.5px var(--mono);display:grid;place-items:center;top:.26em;left:0}
+
+/* ============ Prototype section ============ */
+.proto-shell{background:var(--doc-surface-2);border:1px solid var(--doc-line);border-radius:36px;padding:36px 40px 40px}
+.proto-grid{display:grid;grid-template-columns:minmax(0,376px) minmax(0,1fr);gap:48px;align-items:start}
+.phone-col{display:flex;flex-direction:column;align-items:center;gap:14px;min-width:0}
+.phone-frame{width:376px;flex:none;padding:8px;border-radius:46px;background:#221B18;border:1px solid rgba(255,255,255,.08);box-shadow:var(--shadow-2)}
+.phone-caption{font-size:12.5px;line-height:1.65;color:var(--doc-muted);text-align:center;max-width:340px;margin:0}
+.review-panel{position:sticky;top:88px;background:var(--doc-surface);border:1px solid var(--doc-line);border-radius:28px;padding:26px 26px 24px;box-shadow:var(--shadow-1)}
+.panel-kicker{font:700 11.5px var(--mono);letter-spacing:.1em;color:var(--doc-primary)}
+.review-panel h3{font-size:22px;line-height:1.32;margin:8px 0 10px;letter-spacing:-.02em}
+.review-panel p{font-size:14px;line-height:1.78;color:var(--doc-muted);margin:0 0 4px}
+.panel-block{padding-top:16px;margin-top:16px;border-top:1px solid var(--doc-line)}
+.panel-block h4{font-size:11.5px;font-weight:800;letter-spacing:.11em;color:var(--doc-muted);text-transform:uppercase;margin:0 0 10px}
+.panel-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.panel-list li{display:flex;gap:9px;font-size:13.5px;line-height:1.65}
+.panel-list .tick{color:var(--doc-primary);flex:none;margin-top:3px}
+.panel-list .tick .icon{width:15px;height:15px;stroke-width:2.2}
+.tag-row{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-weight:600;font-size:12px;padding:5px 10px;border-radius:8px;background:var(--doc-surface-2);color:var(--doc-muted)}
+.review-steps{margin:0;padding:0 0 0 18px;display:flex;flex-direction:column;gap:6px;font-size:13px;line-height:1.65;color:var(--doc-muted)}
+.review-steps b{color:var(--doc-text)}
+.panel-note{margin-top:18px;padding:12px 14px;border-radius:14px;background:var(--doc-primary-container);color:var(--doc-on-primary-container);font-size:12.5px;line-height:1.68}
+
+/* ============ Phone prototype ============ */
+#phone{
+  --primary:#A43B24;--on-primary:#FFFFFF;--primary-container:#FDDBD2;--on-primary-container:#351001;
+  --secondary:#78564D;--on-secondary:#FFFFFF;--secondary-container:#F7DDD6;--on-secondary-container:#281712;
+  --tertiary:#3B6758;--on-tertiary:#FFFFFF;--tertiary-container:#CCE9DE;--on-tertiary-container:#072018;
+  --error:#B81F1C;--on-error:#FFFFFF;--error-container:#FEDBD3;--on-error-container:#390B00;
+  --surface:#FDF8F7;--on-surface:#1F1A18;--surface-variant:#EFE2DE;--on-surface-variant:#55433E;
+  --outline:#8B746D;--outline-variant:#DCC6BF;
+  --surface-container-lowest:#FFFFFF;--surface-container-low:#FBF5F3;--surface-container:#F3EDEB;--surface-container-high:#EDE6E4;--surface-container-highest:#E8E0DE;
+  --inverse-surface:#342F2D;--inverse-on-surface:#F6EFED;--inverse-primary:#FEB5A1;--scrim:#000000;
+  position:relative;width:100%;height:780px;border-radius:38px;overflow:hidden;background:var(--surface);color:var(--on-surface);
+  display:flex;flex-direction:column;font-family:var(--font);font-size:14px;line-height:1.4;isolation:isolate;text-align:left;
+}
+#phone [hidden]{display:none!important}
+#phone :focus-visible{outline:2px solid var(--primary);outline-offset:2px;border-radius:8px}
+#phone button{-webkit-tap-highlight-color:transparent}
+#phone .statusbar{height:26px;display:flex;flex:none;font:700 11px/1 var(--font);color:var(--on-surface)}
+#phone .sb-rail{width:80px;background:var(--surface-container);flex:none}
+#phone .sb-main{flex:1;background:var(--surface);display:flex;align-items:center;justify-content:space-between;padding:0 14px 0 12px}
+#phone .sb-icons{display:flex;align-items:center;gap:5px}
+#phone .sb-icons .icon{width:13px;height:13px;stroke-width:1.9}
+#phone .app-shell{flex:1;min-height:0;display:flex}
+#phone .rail{width:80px;flex:none;background:var(--surface-container);position:relative}
+#phone .rail-center{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:6px}
+#phone .rail-bottom{position:absolute;left:0;right:0;bottom:8px;display:flex;justify-content:center}
+#phone .rail-item{width:72px;min-height:68px;border:0;background:transparent;color:var(--on-surface-variant);font:600 12px/16px var(--font);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:4px 0;cursor:pointer;border-radius:16px}
+#phone .rail-item .ind{width:56px;height:32px;border-radius:16px;display:grid;place-items:center;transition:background-color .2s ease,color .2s ease}
+#phone .rail-item .icon{width:24px;height:24px}
+#phone .rail-item.is-selected{color:var(--on-surface);font-weight:800}
+#phone .rail-item.is-selected .ind{background:var(--secondary-container);color:var(--on-secondary-container)}
+#phone .rail-item:hover .ind{background:var(--surface-container-highest)}
+#phone .rail-item.is-selected:hover .ind{background:var(--secondary-container)}
+#phone .content{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;position:relative;background:var(--surface)}
+#phone .top-app-bar{height:64px;flex:none;display:flex;align-items:center;padding:0 16px;color:var(--on-surface)}
+#phone .top-app-bar h2{margin:0;font-size:22px;line-height:28px;font-weight:700;letter-spacing:-.015em}
+#phone .page-scroll{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:0 16px 20px;scrollbar-width:thin;scrollbar-color:var(--outline-variant) transparent}
+#phone .page{display:flex;flex-direction:column;min-height:100%}
+#phone .page[data-page="days"]{padding-bottom:84px}
+#phone .gesturebar{height:18px;flex:none;display:flex;background:var(--surface)}
+#phone .gb-rail{width:80px;background:var(--surface-container);flex:none}
+#phone .gb-main{flex:1;display:flex;align-items:center;justify-content:center}
+#phone .gb-main span{width:96px;height:4px;border-radius:4px;background:var(--on-surface);opacity:.32}
+
+/* Focus */
+#phone .segmented{display:flex;height:48px;border:1px solid var(--outline);border-radius:24px;overflow:hidden;flex:none;background:var(--surface)}
+#phone .seg-btn{flex:1;min-width:0;border:0;border-left:1px solid var(--outline);background:transparent;color:var(--on-surface);font:600 13px/1 var(--font);cursor:pointer;padding:0 2px;transition:background-color .18s ease,color .18s ease}
+#phone .seg-btn:first-child{border-left:0}
+#phone .seg-btn.is-selected{background:var(--secondary-container);color:var(--on-secondary-container);font-weight:800}
+#phone .seg-btn:disabled{opacity:.38;cursor:not-allowed}
+#phone .seg-btn:not(.is-selected):not(:disabled):hover{background:var(--surface-container-high)}
+#phone .focus-body{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px 0 6px;width:100%}
+#phone .timer-stage{display:flex;flex-direction:column;align-items:center;width:100%}
+#phone .ring-wrap{position:relative;width:200px;height:200px;flex:none}
+#phone .ring{width:200px;height:200px;display:block;transform:rotate(-90deg)}
+#phone .ring circle{fill:none;stroke-width:10;stroke-linecap:round}
+#phone .ring-track{stroke:var(--surface-container-highest)}
+#phone .ring-progress{stroke:var(--primary);stroke-dasharray:552.92;stroke-dashoffset:0;transition:stroke-dashoffset .25s linear,stroke .25s ease}
+#phone .ring-center{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+#phone .time-display{font:500 56px/1 var(--font);letter-spacing:-.045em;font-variant-numeric:tabular-nums;color:var(--on-surface);white-space:nowrap}
+#phone .time-display.is-long{font-size:42px;letter-spacing:-.03em}
+#phone .cycle-dots{display:flex;gap:7px;align-items:center;justify-content:center;height:12px;margin-top:14px}
+#phone .cycle-dot{width:8px;height:8px;border-radius:50%;border:1.5px solid var(--outline);background:transparent}
+#phone .cycle-dot.is-done{background:var(--primary);border-color:var(--primary)}
+#phone .cycle-dot.is-current{border-color:var(--primary);background:var(--surface)}
+#phone .timer-status{margin-top:12px;font:700 15px/22px var(--font);color:var(--on-surface);text-align:center}
+#phone .timer-helper{margin-top:2px;font:500 12px/18px var(--font);color:var(--on-surface-variant);text-align:center;min-height:18px}
+#phone .timer-actions{width:100%;display:flex;flex-direction:column;gap:8px;margin-top:22px}
+#phone .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;font:700 14px/20px var(--font);cursor:pointer;border:1px solid transparent;width:100%;padding:0 16px;transition:background-color .18s ease,box-shadow .18s ease,opacity .18s ease}
+#phone .btn .icon{width:20px;height:20px}
+#phone .btn:disabled{opacity:.38;cursor:not-allowed;box-shadow:none}
+#phone .btn-primary{height:52px;background:var(--primary);color:var(--on-primary);box-shadow:0 1px 2px rgba(0,0,0,.14)}
+#phone .btn-primary:hover:not(:disabled){box-shadow:0 3px 8px rgba(0,0,0,.2)}
+#phone .btn-outlined{height:48px;border-color:var(--outline);color:var(--primary);background:transparent}
+#phone .btn-outlined:hover{background:var(--surface-container-high)}
+#phone .btn-outlined.is-hidden{visibility:hidden;pointer-events:none}
+#phone .btn-text{height:48px;border:0;background:transparent;color:var(--primary);font:700 14px var(--font);border-radius:999px;padding:0 16px;cursor:pointer;width:auto}
+#phone .btn-text:hover{background:var(--surface-container-highest)}
+#phone .btn-danger{height:48px;background:var(--error);color:var(--on-error);width:auto;padding:0 18px}
+#phone .btn-danger:hover{filter:brightness(1.05)}
+
+/* Days */
+#phone .days-summary{font:600 12px/18px var(--font);color:var(--on-surface-variant);margin:2px 4px 10px}
+#phone .days-list{background:var(--surface-container-low);border-radius:20px;overflow:hidden}
+#phone .event-item{padding:12px 12px 2px 12px}
+#phone .event-item + .event-item{border-top:1px solid var(--outline-variant)}
+#phone .event-row{display:flex;align-items:center;gap:9px}
+#phone .date-badge{width:36px;height:40px;border-radius:10px;background:var(--primary-container);color:var(--on-primary-container);display:flex;flex-direction:column;align-items:center;justify-content:center;flex:none;line-height:1.05}
+#phone .date-badge .m{font:700 9.5px var(--font);opacity:.85}
+#phone .date-badge .d{font:700 16px var(--font);font-variant-numeric:tabular-nums}
+#phone .event-info{flex:1;min-width:0}
+#phone .event-title{font:700 14px/20px var(--font);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#phone .event-meta{font:500 11px/16px var(--font);color:var(--on-surface-variant);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#phone .event-days{flex:none;text-align:right;display:flex;align-items:baseline;gap:2px;color:var(--primary)}
+#phone .event-days b{font:700 24px/28px var(--font);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+#phone .event-days span{font:600 10.5px var(--font);color:var(--on-surface-variant)}
+#phone .event-days.is-today b{font-size:18px;letter-spacing:0}
+#phone .event-days.is-past{color:var(--on-surface-variant)}
+#phone .event-foot{display:flex;align-items:center;gap:2px;min-height:48px}
+#phone .event-note{flex:1;min-width:0;font:500 11.5px/16px var(--font);color:var(--on-surface-variant);padding:6px 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#phone .icon-btn{width:48px;height:48px;border:0;background:transparent;color:var(--on-surface-variant);border-radius:50%;display:grid;place-items:center;cursor:pointer;flex:none;padding:0}
+#phone .icon-btn:hover:not(:disabled){background:var(--surface-container-highest)}
+#phone .icon-btn .icon{width:20px;height:20px}
+#phone .empty-state{padding:46px 12px 24px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px}
+#phone .empty-icon{width:64px;height:64px;border-radius:20px;background:var(--surface-container);display:grid;place-items:center;color:var(--primary);margin-bottom:4px}
+#phone .empty-icon .icon{width:30px;height:30px}
+#phone .empty-state h3{margin:0;font-size:17px;line-height:24px}
+#phone .empty-state p{margin:0;font:500 12.5px/19px var(--font);color:var(--on-surface-variant);max-width:200px}
+#phone .empty-state .btn{width:auto;margin-top:10px;padding:0 18px}
+#phone .fab{position:absolute;right:16px;bottom:16px;z-index:20;display:inline-flex;align-items:center;gap:8px;height:56px;padding:0 18px 0 16px;border:0;border-radius:16px;background:var(--primary-container);color:var(--on-primary-container);font:700 13.5px var(--font);cursor:pointer;box-shadow:0 3px 8px rgba(0,0,0,.18),0 1px 2px rgba(0,0,0,.12)}
+#phone .fab .icon{width:22px;height:22px}
+#phone .fab:hover{box-shadow:0 5px 12px rgba(0,0,0,.22)}
+
+/* Stats */
+#phone .stat-hero{background:var(--surface-container);border-radius:24px;padding:18px 18px 16px;margin-top:2px}
+#phone .stat-hero-label{font:700 12px/18px var(--font);letter-spacing:.03em;color:var(--on-surface-variant)}
+#phone .stat-hero-value{font:700 30px/1.22 var(--font);letter-spacing:-.035em;margin-top:4px;color:var(--on-surface);font-variant-numeric:tabular-nums}
+#phone .stat-hero-sub{font:500 11.5px/17px var(--font);color:var(--on-surface-variant);margin-top:5px}
+#phone .stats-head{display:flex;align-items:baseline;justify-content:space-between;margin:20px 4px 8px}
+#phone .stats-head h3{margin:0;font-size:15px;line-height:22px;font-weight:700}
+#phone .stats-head span{font:500 11px var(--font);color:var(--on-surface-variant)}
+#phone .chart-card{background:var(--surface-container-low);border-radius:20px;padding:14px 12px 10px}
+#phone .chart-detail{font:600 12px/18px var(--font);color:var(--on-surface);margin:0 2px 10px;min-height:18px;font-variant-numeric:tabular-nums}
+#phone .chart{height:140px;display:flex;align-items:flex-end;gap:2px;position:relative;padding:6px 0 0;border-bottom:1px solid var(--outline-variant)}
+#phone .bar-col{flex:1;min-width:0;height:100%;border:0;background:transparent;padding:0;cursor:pointer;display:flex;align-items:flex-end;position:relative;border-radius:4px 4px 0 0}
+#phone .bar-col:hover{background:var(--surface-container-high)}
+#phone .bar-fill{width:100%;border-radius:4px 4px 0 0;background:var(--secondary);display:block;transition:height .25s ease,background-color .18s ease}
+#phone .bar-col.is-zero .bar-fill{height:2px!important;background:var(--outline-variant);border-radius:2px 2px 0 0}
+#phone .bar-col.is-selected .bar-fill{background:var(--primary)}
+#phone .bar-col.is-today::after{content:"";position:absolute;bottom:-6px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--primary)}
+#phone .chart-axis{display:flex;justify-content:space-between;margin-top:10px;padding:0 1px;font:600 10px var(--font);color:var(--on-surface-variant);font-variant-numeric:tabular-nums}
+#phone .chart-axis .today{color:var(--primary);font-weight:800}
+#phone .metrics-strip{display:grid;grid-template-columns:repeat(3,1fr);background:var(--surface-container-low);border-radius:20px;margin-top:14px;padding:14px 4px}
+#phone .metric{text-align:center;padding:0 4px;min-width:0}
+#phone .metric + .metric{border-left:1px solid var(--outline-variant)}
+#phone .metric-label{font:600 10.5px/15px var(--font);color:var(--on-surface-variant)}
+#phone .metric-value{display:flex;align-items:baseline;justify-content:center;gap:2px;margin-top:4px;color:var(--on-surface)}
+#phone .metric-value b{font:700 19px/24px var(--font);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+#phone .metric-unit{font:600 10px var(--font);color:var(--on-surface-variant)}
+
+/* Settings */
+#phone .section-label{font:700 12.5px/18px var(--font);letter-spacing:.02em;color:var(--primary);margin:16px 4px 8px}
+#phone .section-label:first-child{margin-top:4px}
+#phone .list-surface{background:var(--surface-container-low);border-radius:20px;overflow:hidden}
+#phone .list-row{display:flex;align-items:center;gap:10px;padding:10px 12px;min-height:58px;width:100%;background:transparent;border:0;text-align:left;color:var(--on-surface);font-family:var(--font)}
+#phone .row-clickable{cursor:pointer}
+#phone .row-clickable:hover{background:var(--surface-container)}
+#phone .row-icon{width:22px;height:22px;flex:none;display:grid;place-items:center;color:var(--on-surface-variant)}
+#phone .row-icon .icon{width:20px;height:20px}
+#phone .row-text{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+#phone .row-title{font:600 14px/20px var(--font);color:var(--on-surface)}
+#phone .row-sub{font:500 11.5px/16px var(--font);color:var(--on-surface-variant);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#phone .row-trailing{width:20px;height:20px;flex:none;color:var(--on-surface-variant)}
+#phone .divider{height:1px;background:var(--outline-variant);margin-left:44px}
+#phone .switch{width:60px;height:48px;flex:none;border:0;background:transparent;padding:8px 4px;cursor:pointer;display:grid;place-items:center}
+#phone .switch-track{width:52px;height:32px;border-radius:16px;border:2px solid var(--outline);background:var(--surface-container-highest);position:relative;transition:background-color .2s ease,border-color .2s ease;display:block}
+#phone .switch-thumb{position:absolute;top:50%;left:6px;width:16px;height:16px;border-radius:50%;background:var(--outline);transform:translateY(-50%);transition:left .2s cubic-bezier(.2,0,0,1),width .2s cubic-bezier(.2,0,0,1),height .2s cubic-bezier(.2,0,0,1),background-color .2s ease}
+#phone .switch[aria-checked="true"] .switch-track{background:var(--primary);border-color:var(--primary)}
+#phone .switch[aria-checked="true"] .switch-thumb{left:20px;width:24px;height:24px;background:var(--on-primary)}
+#phone .swatch-block{padding:14px 4px 10px 4px}
+#phone .swatch-block .row-title,#phone .swatch-block .row-sub{padding:0 8px}
+#phone .swatches{display:flex;margin:8px 0 0 0}
+#phone .swatch{width:48px;height:48px;border:0;background:transparent;padding:8px;cursor:pointer;border-radius:50%;display:grid;place-items:center;position:relative;flex:none}
+#phone .swatch .dot{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:#fff;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+#phone .swatch .dot .icon{width:18px;height:18px;opacity:0;stroke-width:2.6}
+#phone .swatch.is-selected .dot .icon{opacity:1}
+#phone .swatch.is-selected .dot{box-shadow:0 0 0 2px var(--surface-container-low),0 0 0 4px var(--on-surface)}
+#phone .settings-footnote{font:500 11.5px/17px var(--font);color:var(--on-surface-variant);margin:8px 6px 0}
+#phone .version-line{text-align:center;font:500 11px var(--font);color:var(--on-surface-variant);margin:22px 0 6px}
+
+/* Overlays */
+#phone .overlay-root{position:absolute;inset:0;z-index:70;pointer-events:none}
+#phone .overlay-root > *{pointer-events:auto}
+#phone .scrim{position:absolute;inset:0;background:rgba(0,0,0,.44);animation:fadeIn .2s ease}
+#phone .sheet{position:absolute;left:0;right:0;bottom:0;max-height:88%;overflow-y:auto;background:var(--surface-container-low);color:var(--on-surface);border-radius:28px 28px 0 0;padding:10px 20px 26px;z-index:72;box-shadow:0 -8px 28px rgba(0,0,0,.22);animation:sheetUp .26s cubic-bezier(.2,0,0,1);scrollbar-width:thin}
+#phone .sheet-handle{width:32px;height:4px;border-radius:4px;background:var(--outline-variant);margin:0 auto 12px}
+#phone .sheet h3,#phone .dialog h3{margin:0;font-size:20px;line-height:28px;font-weight:700;letter-spacing:-.015em}
+#phone .sheet-sub{font:500 12.5px/19px var(--font);color:var(--on-surface-variant);margin:6px 0 12px}
+#phone .sheet-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
+#phone .sheet-actions .btn{width:auto;min-width:72px;padding:0 18px;flex:none}
+#phone .sheet-actions .btn-primary{height:48px}
+#phone .dialog-wrap{position:absolute;inset:0;display:grid;place-items:center;padding:24px;z-index:72}
+#phone .dialog{position:relative;z-index:73;width:100%;max-height:86%;overflow-y:auto;background:var(--surface-container-high);color:var(--on-surface);border-radius:28px;padding:24px 22px 16px;box-shadow:0 12px 32px rgba(0,0,0,.28);animation:dialogIn .2s cubic-bezier(.2,0,0,1);scrollbar-width:thin}
+#phone .dialog-body{font:500 13px/20px var(--font);color:var(--on-surface-variant);margin:10px 0 0}
+#phone .dialog-actions{display:flex;justify-content:flex-end;gap:6px;margin-top:20px;flex-wrap:wrap}
+#phone .dialog-actions .btn{width:auto;min-width:72px;padding:0 16px}
+#phone .dialog-actions .btn-primary{height:48px}
+#phone .stepper-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0}
+#phone .stepper-row + .stepper-row{border-top:1px solid var(--outline-variant)}
+#phone .stepper-label{font:600 14px/20px var(--font)}
+#phone .stepper-hint{font:500 11px/16px var(--font);color:var(--on-surface-variant)}
+#phone .stepper{display:flex;align-items:center;gap:2px;flex:none}
+#phone .stepper-btn{width:48px;height:48px;border:0;background:transparent;border-radius:50%;display:grid;place-items:center;color:var(--on-surface);cursor:pointer;padding:0}
+#phone .stepper-btn:hover:not(:disabled){background:var(--surface-container-highest)}
+#phone .stepper-btn:disabled{opacity:.32;cursor:not-allowed}
+#phone .stepper-btn .icon{width:20px;height:20px}
+#phone .stepper-val{min-width:38px;text-align:center;font:700 17px/24px var(--font);font-variant-numeric:tabular-nums}
+#phone .chips{display:flex;flex-wrap:wrap;column-gap:8px;row-gap:16px;margin:2px 0 8px;padding:4px 0}
+#phone .chip{height:32px;padding:0 12px;border-radius:8px;border:1px solid var(--outline);background:transparent;color:var(--on-surface-variant);font:600 12.5px var(--font);cursor:pointer;position:relative}
+#phone .chip::before{content:"";position:absolute;inset:-8px -1px}
+#phone .chip.is-selected{background:var(--secondary-container);border-color:var(--secondary-container);color:var(--on-secondary-container);font-weight:800}
+#phone .chip:hover{background:var(--surface-container-highest)}
+#phone .field{display:flex;flex-direction:column;gap:5px;margin-bottom:12px}
+#phone .field label{font:600 12px/16px var(--font);color:var(--on-surface-variant)}
+#phone .field input{height:48px;border:1px solid var(--outline);border-radius:8px;background:var(--surface);color:var(--on-surface);padding:0 12px;font:500 14px var(--font);width:100%;outline:none}
+#phone .field input:focus{border-color:var(--primary);box-shadow:inset 0 0 0 1px var(--primary)}
+#phone .field input::placeholder{color:var(--on-surface-variant);opacity:.72}
+#phone .field.has-error input{border-color:var(--error);box-shadow:inset 0 0 0 1px var(--error)}
+#phone .field-error{display:flex;align-items:center;gap:5px;font:600 11.5px/16px var(--font);color:var(--error)}
+#phone .field-error .icon{width:14px;height:14px;flex:none}
+#phone .field-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#phone .sound-option{display:flex;align-items:center;gap:2px;min-height:56px;border-radius:14px;padding:0 2px 0 0}
+#phone .sound-option:hover{background:var(--surface-container)}
+#phone .sound-radio{flex:1;min-width:0;display:flex;align-items:center;gap:10px;min-height:48px;border:0;background:transparent;text-align:left;padding:0 6px;cursor:pointer;color:var(--on-surface);font-family:var(--font);border-radius:12px}
+#phone .radio-mark{width:20px;height:20px;border-radius:50%;border:2px solid var(--on-surface-variant);display:grid;place-items:center;flex:none}
+#phone .sound-radio[aria-checked="true"] .radio-mark{border-color:var(--primary)}
+#phone .sound-radio[aria-checked="true"] .radio-mark::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--primary)}
+#phone .sound-radio-text{min-width:0;display:flex;flex-direction:column;gap:1px}
+#phone .sound-radio-title{font:600 14px/20px var(--font)}
+#phone .sound-radio-sub{font:500 11px/15px var(--font);color:var(--on-surface-variant);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:130px}
+#phone .sound-preview{width:48px;height:48px;flex:none}
+#phone .sound-preview:disabled{opacity:.32;cursor:not-allowed}
+#phone .sheet-divider{height:1px;background:var(--outline-variant);margin:4px 0}
+#phone .snackbar-host{position:absolute;left:90px;right:12px;bottom:26px;z-index:90;display:flex;justify-content:center;pointer-events:none}
+#phone .snackbar{background:var(--inverse-surface);color:var(--inverse-on-surface);font:600 12px/17px var(--font);padding:10px 14px;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.25);opacity:0;transform:translateY(8px);transition:opacity .2s ease,transform .2s ease;max-width:100%;text-align:center}
+#phone .snackbar.is-show{opacity:1;transform:translateY(0)}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes sheetUp{from{transform:translateY(28px);opacity:0}to{transform:translateY(0);opacity:1}}
+@keyframes dialogIn{from{transform:scale(.96);opacity:0}to{transform:scale(1);opacity:1}}
+
+/* ============ Visual system ============ */
+.visual-block + .visual-block{margin-top:34px;padding-top:34px;border-top:1px solid var(--doc-line)}
+.visual-block-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:14px}
+.visual-block-head h3{font-size:20px;line-height:1.35;margin:0;letter-spacing:-.015em}
+.visual-block-head p{margin:0;font-size:13px;color:var(--doc-muted)}
+.token-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.token-tile{border-radius:16px;padding:14px;min-height:92px;display:flex;flex-direction:column;justify-content:space-between;border:1px solid rgba(127,127,127,.2)}
+.token-role{font-weight:700;font-size:12.5px;line-height:1.35}
+.token-hex{font:700 11px var(--mono);opacity:.88;margin-top:8px;letter-spacing:.02em}
+.token-name{font:500 10px var(--mono);opacity:.72;margin-top:1px}
+.seed-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.seed-chip{display:inline-flex;align-items:center;gap:8px;padding:5px 12px 5px 7px;border-radius:999px;background:var(--doc-surface);border:1px solid var(--doc-line);font-weight:600;font-size:12.5px;color:var(--doc-text)}
+.seed-dot{width:18px;height:18px;border-radius:50%;flex:none}
+.type-specs{display:flex;flex-direction:column}
+.type-row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:24px;align-items:center;padding:17px 0;border-top:1px solid var(--doc-line)}
+.type-row:first-child{border-top:0;padding-top:4px}
+.type-sample{min-width:0;overflow:hidden}
+.t-display{font-size:clamp(40px,6vw,56px);line-height:1.05;letter-spacing:-.045em;font-weight:500;font-variant-numeric:tabular-nums}
+.t-headline{font-size:30px;line-height:1.25;letter-spacing:-.03em;font-weight:700;font-variant-numeric:tabular-nums}
+.t-title{font-size:20px;line-height:1.4;font-weight:700;letter-spacing:-.01em}
+.t-body{font-size:14.5px;line-height:1.75;font-weight:500}
+.t-label{font-size:13px;line-height:1.5;font-weight:700}
+.type-meta{display:flex;flex-direction:column;gap:3px}
+.type-meta b{font-size:13px}
+.type-meta code{font:700 11.5px var(--mono);color:var(--doc-primary)}
+.type-meta span{font-size:12.5px;line-height:1.65;color:var(--doc-muted)}
+.shape-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:14px}
+.shape-item{display:flex;flex-direction:column;align-items:center;gap:7px;padding:14px 6px 12px;background:var(--doc-surface);border:1px solid var(--doc-line);border-radius:16px}
+.shape-box{width:50px;height:50px;background:var(--doc-primary-container);border:2px solid var(--doc-primary)}
+.shape-item b{font:700 12px var(--mono);color:var(--doc-primary)}
+.shape-item span{font-size:11.5px;line-height:1.4;color:var(--doc-muted);text-align:center}
+.visual-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}
+.info-panel{background:var(--doc-surface);border:1px solid var(--doc-line);border-radius:22px;padding:22px}
+.info-panel h3{font-size:16.5px;line-height:1.4;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.info-panel h3 .icon{width:18px;height:18px;color:var(--doc-primary)}
+.info-panel p{font-size:13.5px;line-height:1.75;color:var(--doc-muted);margin:0 0 10px}
+.info-panel p:last-child{margin-bottom:0}
+.info-panel ul{margin:0;padding:0 0 0 18px;display:flex;flex-direction:column;gap:7px;font-size:13.5px;line-height:1.7;color:var(--doc-muted)}
+.info-panel strong{color:var(--doc-text)}
+
+/* ============ Rules / tech / acceptance ============ */
+.sub-head{font-size:18px;line-height:1.4;margin:30px 0 12px;letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
+.sub-head:first-of-type{margin-top:0}
+.sub-head .icon{width:19px;height:19px;color:var(--doc-primary)}
+.table-wrap{overflow-x:auto;border:1px solid var(--doc-line);border-radius:18px;background:var(--doc-surface)}
+table.data{width:100%;border-collapse:collapse;min-width:660px;font-size:13.5px}
+table.data th{text-align:left;font-size:11.5px;font-weight:800;letter-spacing:.06em;color:var(--doc-muted);padding:12px 16px;background:var(--doc-surface-2);border-bottom:1px solid var(--doc-line);white-space:nowrap}
+table.data td{padding:12px 16px;border-top:1px solid var(--doc-line);vertical-align:top;line-height:1.68}
+table.data tr:first-child td{border-top:0}
+table.data code{font:700 12px var(--mono);color:var(--doc-primary);background:var(--doc-surface-2);padding:1px 5px;border-radius:5px;white-space:nowrap}
+.yes{color:var(--doc-accent);font-weight:800}
+.no{color:var(--doc-muted);font-weight:700}
+.note-list{margin:14px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 26px}
+.note-list li{position:relative;padding-left:18px;font-size:13.5px;line-height:1.72;color:var(--doc-muted)}
+.note-list li::before{content:"";position:absolute;left:2px;top:.72em;width:5px;height:5px;border-radius:50%;background:var(--doc-primary)}
+.note-list strong{color:var(--doc-text)}
+.stack-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.stack-card{background:var(--doc-surface);border:1px solid var(--doc-line);border-radius:20px;padding:20px}
+.stack-card h3{font-size:16px;line-height:1.4;margin:0 0 8px;display:flex;align-items:center;gap:8px}
+.stack-card h3 .icon{width:18px;height:18px;color:var(--doc-primary)}
+.stack-card p{font-size:13.5px;line-height:1.72;color:var(--doc-muted);margin:0 0 8px}
+.stack-card p:last-child{margin-bottom:0}
+.stack-card ul{margin:0;padding:0 0 0 18px;display:flex;flex-direction:column;gap:6px;font-size:13.5px;line-height:1.7;color:var(--doc-muted)}
+.tech-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.tech-chip{font-weight:600;font-size:12.5px;padding:6px 11px;border-radius:8px;background:var(--doc-surface);color:var(--doc-text);border:1px solid var(--doc-line)}
+.deliver-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px}
+.accept-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.accept-panel{background:var(--doc-surface);border:1px solid var(--doc-line);border-radius:22px;padding:22px}
+.accept-panel h3{font-size:17px;line-height:1.4;margin:0 0 14px;display:flex;align-items:center;gap:8px}
+.accept-panel h3 .icon{width:19px;height:19px;color:var(--doc-primary)}
+.check-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+.check-list li{display:flex;gap:9px;font-size:13.5px;line-height:1.68}
+.check-list .tick{color:var(--doc-accent);flex:none;margin-top:3px}
+.check-list .tick .icon{width:15px;height:15px;stroke-width:2.2}
+.audit{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;align-items:center}
+.audit-label{font-size:12.5px;font-weight:800;color:var(--doc-muted);margin-right:2px}
+.audit-item{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:12px;padding:5px 10px;border-radius:999px;background:var(--doc-surface);border:1px solid var(--doc-line);color:var(--doc-muted)}
+.audit-item b{color:var(--doc-text)}
+.audit-item.is-partial{border-color:var(--doc-primary);color:var(--doc-primary)}
+.audit-item.is-partial b{color:var(--doc-primary)}
+
+/* ============ Approval ============ */
+.approval-box{background:var(--doc-surface);border:1px solid var(--doc-line-strong);border-radius:28px;padding:28px;box-shadow:var(--shadow-1)}
+.approval-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
+.approval-head h3{margin:0;font-size:20px;line-height:1.4}
+.copy-btn{display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--doc-line-strong);background:var(--doc-bg);color:var(--doc-text);font-weight:700;font-size:12.5px;cursor:pointer;white-space:nowrap}
+.copy-btn:hover{background:var(--doc-surface-2)}
+.copy-btn .icon{width:16px;height:16px}
+.approval-box > p{font-size:14px;line-height:1.78;color:var(--doc-muted);margin:0 0 14px}
+.code-block{background:var(--doc-code);color:var(--doc-code-text);border-radius:16px;padding:18px 20px;font:500 13px/1.8 var(--mono);white-space:pre-wrap;margin:0;overflow-x:auto}
+.pending-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 22px;margin:18px 0 0;padding:0;list-style:none}
+.pending-list li{display:flex;gap:9px;font-size:13.5px;line-height:1.68;color:var(--doc-muted)}
+.pending-list strong{color:var(--doc-text)}
+.next-steps{margin:18px 0 0;padding:18px 0 0;border-top:1px solid var(--doc-line);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.next-step{display:flex;flex-direction:column;gap:3px}
+.next-step b{font-size:11.5px;font-weight:800;color:var(--doc-primary);letter-spacing:.06em;font-family:var(--mono)}
+.next-step span{font-size:13.5px;line-height:1.65;color:var(--doc-muted)}
+
+/* ============ Footer ============ */
+.footer{border-top:1px solid var(--doc-line);padding:30px 0 48px;color:var(--doc-muted);font-size:12.5px}
+.footer-inner{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px}
+
+/* ============ Responsive ============ */
+@media (max-width:1040px){
+  .hero-grid{gap:36px}
+  .token-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .stack-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .proto-grid{grid-template-columns:minmax(0,376px) minmax(0,1fr);gap:30px}
+}
+@media (max-width:960px){
+  .hero{padding:44px 0 56px}
+  .hero-grid{grid-template-columns:minmax(0,1fr);gap:36px}
+  .hero-art{max-width:520px;width:100%;min-height:420px}
+  .split{grid-template-columns:minmax(0,1fr);gap:28px}
+  .arch{max-width:560px}
+  .proto-grid{grid-template-columns:minmax(0,1fr);gap:28px}
+  .review-panel{position:static}
+  .phone-col{align-items:center}
+  .accept-grid,.visual-grid,.deliver-grid{grid-template-columns:minmax(0,1fr)}
+  .section{padding:60px 0}
+  .proto-shell{padding:28px 24px 32px}
+}
+@media (max-width:760px){
+  .wrap{padding:0 20px}
+  .topbar-inner{padding:0 16px;gap:10px}
+  .brand-sub{display:none}
+  .theme-toggle span{display:none}
+  .theme-toggle{padding:0 12px}
+  .section{padding:52px 0}
+  .section-head{margin-bottom:26px}
+  .decision-grid{grid-template-columns:minmax(0,1fr)}
+  .defaults{padding:20px 18px}
+  .defaults-list{grid-template-columns:minmax(0,1fr)}
+  .spec-row{grid-template-columns:minmax(0,1fr);gap:18px;padding:28px 0}
+  .spec-body{grid-template-columns:minmax(0,1fr);gap:22px}
+  .proto-shell{padding:20px 14px 26px;border-radius:28px}
+  .review-panel{padding:22px 20px 20px;border-radius:24px}
+  .token-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .type-row{grid-template-columns:minmax(0,1fr);gap:8px}
+  .shape-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .note-list,.pending-list{grid-template-columns:minmax(0,1fr)}
+  .stack-grid{grid-template-columns:minmax(0,1fr)}
+  .next-steps{grid-template-columns:minmax(0,1fr)}
+  .approval-box{padding:22px 18px}
+  .phone-col{overflow-x:auto;align-items:flex-start;-webkit-overflow-scrolling:touch;padding-bottom:6px}
+  .phone-col .phone-frame{margin:0 auto}
+  .phone-caption{padding:0 6px}
+}
+@media (max-width:520px){
+  .hero h1{font-size:56px}
+  .hero-lead{font-size:16.5px}
+  .hero-art{min-height:380px;border-radius:28px;padding:12px;gap:8px}
+  .hero-art::after{right:14px;top:14px}
+  .hero-rail{width:74px;border-radius:20px}
+  .hr-item{width:64px;font-size:10.5px}
+  .hr-ind{width:46px;height:28px}
+  .hero-time{font-size:40px}
+  .hero-modes span{padding:5px 7px;font-size:10.5px}
+  .hero-ring{width:min(100%,190px)}
+  .topnav a{padding:7px 8px;font-size:12px}
+  .brand{font-size:14px;gap:8px}
+  .brand-mark{width:30px;height:30px;border-radius:10px}
+  .arch{min-height:330px;padding:12px}
+  .arch-rail{width:92px}
+  .arch-item{width:76px;font-size:11px}
+  .arch-main{padding:6px 4px 6px 12px}
+  .token-tile{min-height:84px;padding:12px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主要内容</a>
+
+<!-- ============ SVG icon sprite ============ -->
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false">
+  <symbol id="i-brand" viewBox="0 0 24 24"><path d="M12 7.4c4.5 0 8.1 3 8.1 7.2 0 4.2-3.6 7.2-8.1 7.2s-8.1-3-8.1-7.2c0-4.2 3.6-7.2 8.1-7.2Z" fill="currentColor" stroke="none"/><path d="M12 7.4c-.7-2.1-2.4-3.4-4.9-3.7.7 1.9 2.3 3.3 4.9 3.7Zm0 0c.7-2.1 2.4-3.4 4.9-3.7-.7 1.9-2.3 3.3-4.9 3.7Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-focus" viewBox="0 0 24 24"><circle cx="12" cy="13.2" r="7.4"/><path d="M12 9.4v4l2.6 1.8M9.2 2.8h5.6M12 2.8v3M18.2 6.4l1.5-1.5"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h2.2M13.8 14H16M8 17h2.2"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M5.5 20v-7M12 20V6M18.5 20v-4M3 20h18"/></symbol>
+  <symbol id="i-tune" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17" r="2"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5-11-6.5Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6.5" y="5" width="4" height="14" rx="1.2" fill="currentColor" stroke="none"/><rect x="13.5" y="5" width="4" height="14" rx="1.2" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2.5" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+  <symbol id="i-volume" viewBox="0 0 24 24"><path d="M4 9.5v5h3.8l4.7 3.7V5.8L7.8 9.5H4Z"/><path d="M15.8 9.2a4 4 0 0 1 0 5.6M18.3 6.7a7.5 7.5 0 0 1 0 10.6"/></symbol>
+  <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 17.5V6.2l10-2v11.3"/><circle cx="6.2" cy="17.5" r="2.8"/><circle cx="16.2" cy="15.5" r="2.8"/></symbol>
+  <symbol id="i-history" viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.5"/><path d="M3.5 4v4.5H8M12 7.5V12l3 1.8"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4l10.2-10.2-4-4L4 16v4Z"/><path d="M13.2 6.8l4 4"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l.9 12.5h9.2L17.5 7M10 11v5.5M14 11v5.5"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4.5M7.5 9L12 4.5 16.5 9M4.5 19.5h15"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.2"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5 21.5 20h-19L12 3.5Z"/><path d="M12 9.5v4.5M12 17v.2"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="11" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-6A2.5 2.5 0 0 0 5 6.5v9A2.5 2.5 0 0 0 7.5 18H8"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></symbol>
+  <symbol id="i-signal" viewBox="0 0 24 24"><path d="M2 14h2.5v6H2zM6.5 10.5H9V20H6.5zM11 7h2.5v13H11zM15.5 3.5H18V20h-2.5z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2.5 9.5a14 14 0 0 1 19 0M5.8 13a9.2 9.2 0 0 1 12.4 0M9 16.3a4.6 4.6 0 0 1 6 0"/><circle cx="12" cy="19.3" r="1.2" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-battery" viewBox="0 0 24 24"><rect x="2" y="7" width="17" height="10" rx="3"/><rect x="4" y="9" width="11" height="6" rx="1.5" fill="currentColor" stroke="none"/><path d="M21 10.5v3"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3.5 3.5 8 12 12.5 20.5 8 12 3.5Z"/><path d="M3.5 12.5 12 17l8.5-4.5M3.5 16.5 12 21l8.5-4.5"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="M8.5 8 4 12l4.5 4M15.5 8 20 12l-4.5 4M13.5 5.5l-3 13"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.2 4.8 6v5.4c0 4.5 3 7.6 7.2 9.4 4.2-1.8 7.2-4.9 7.2-9.4V6L12 3.2Z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6.5" y="2.8" width="11" height="18.4" rx="2.6"/><path d="M10.5 18.3h3"/></symbol>
+</svg>
+
+<!-- ============ Top bar ============ -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#top" aria-label="番茄专注，回到顶部">
+      <span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-brand"/></svg></span>
+      <span>番茄专注</span>
+      <span class="brand-sub">大纲 v1.0</span>
+    </a>
+    <nav class="topnav" aria-label="大纲章节">
+      <a href="#decisions">决策</a>
+      <a href="#structure">导航</a>
+      <a href="#pages">页面</a>
+      <a href="#prototype">原型</a>
+      <a href="#visual">视觉</a>
+      <a href="#rules">规则</a>
+      <a href="#tech">技术</a>
+      <a href="#acceptance">验收</a>
+      <a href="#approval">审批</a>
+    </nav>
+    <button class="theme-toggle" id="docThemeToggle" type="button" aria-pressed="false" aria-label="切换文档与原型为深色预览">
+      <svg class="icon" aria-hidden="true"><use id="docThemeIcon" href="#i-moon"/></svg>
+      <span id="docThemeText">深色预览</span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+  <!-- ============ Hero ============ -->
+  <section class="hero" id="top">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <p class="eyebrow"><span>Android · Material Design 3</span><span>产品与设计大纲 v1.0</span></p>
+          <h1>番茄专注</h1>
+          <p class="hero-lead">一个安静、可靠、随手可用的专注计时器。常驻侧边栏收纳四个目的地；专注页用三种模式接住不同节奏；统计只记录真正投入的时间。</p>
+          <p class="hero-sub">本文件是 APK 开发前的审批稿：先对齐信息架构、页面范围、统计口径与视觉系统，再进入 Kotlin + Jetpack Compose 实现。文中原型可直接点击体验。</p>
+          <div class="hero-actions">
+            <a class="btn-doc primary" href="#prototype">查看可交互原型 <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a>
+            <a class="btn-doc outlined" href="#approval">直接看审批清单 <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+          <div class="hero-meta">
+            <span class="pill status"><span class="dot" aria-hidden="true"></span>待审批</span>
+            <span class="pill">更新于 2026-12-20</span>
+            <span class="pill">目标 Android 8.0+</span>
+            <span class="pill">中文界面</span>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="hero-rail">
+            <div class="hero-rail-center">
+              <div class="hr-item active"><span class="hr-ind"><svg class="icon"><use href="#i-focus"/></svg></span><span>专注</span></div>
+              <div class="hr-item"><span class="hr-ind"><svg class="icon"><use href="#i-calendar"/></svg></span><span>倒数日</span></div>
+              <div class="hr-item"><span class="hr-ind"><svg class="icon"><use href="#i-chart"/></svg></span><span>统计</span></div>
+            </div>
+            <div class="hero-rail-bottom">
+              <div class="hr-item"><span class="hr-ind"><svg class="icon"><use href="#i-tune"/></svg></span><span>设置</span></div>
+            </div>
+          </div>
+          <div class="hero-main">
+            <div class="hero-ring">
+              <div class="hero-ring-inner">
+                <span class="hero-time">25:00</span>
+                <span class="hero-label">专 注 中</span>
+              </div>
+            </div>
+            <div class="hero-modes"><span class="active">倒计时</span><span>番茄钟</span><span>正计时</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 01 Decisions ============ -->
+  <section class="section" id="decisions">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">01 / 决策记录</p>
+        <h2 class="section-title">先对齐：已确认的 4 个决策</h2>
+        <p class="section-desc">以下四点在提问环节已由你确认，本大纲按此展开。它们直接决定导航结构、倒数日范围、统计口径与正计时行为。</p>
+      </div>
+      <div class="decision-grid">
+        <article class="decision">
+          <div class="decision-top"><span class="decision-num">01</span><span class="tag-confirmed">已确认</span></div>
+          <h3>侧边栏形态：常驻窄侧栏</h3>
+          <p>手机竖屏也始终显示约 80dp 的左侧栏；「专注 / 倒数日 / 统计」作为一组垂直居中，底部固定「设置」。宽屏时侧栏加宽，结构不变。</p>
+          <div class="decision-note">这是对 M3 紧凑窗口默认底部导航的刻意偏离，理由是你明确要求的侧栏布局。导航项仍沿用 M3 的选中指示器、状态层与可访问性语义。</div>
+        </article>
+        <article class="decision">
+          <div class="decision-top"><span class="decision-num">02</span><span class="tag-confirmed">已确认</span></div>
+          <h3>倒数日：完整事件管理</h3>
+          <p>支持新增、编辑、删除倒数日事件；每条包含标题、目标日期、备注；列表显示剩余天数或已过天数，过期事件保留并可删除。</p>
+          <div class="decision-note">倒数日只做日期记录与提醒展示，不参与专注计时，也不触发提醒声音。</div>
+        </article>
+        <article class="decision">
+          <div class="decision-top"><span class="decision-num">03</span><span class="tag-confirmed">已确认</span></div>
+          <h3>总专注时长：校准历史累计</h3>
+          <p>总专注时长是历史累计值，设置里可以直接改成目标数值或清零；最近 30 天柱状图独立统计，不因校准而改变。</p>
+          <div class="decision-note">实现上保存一个「校准偏移」：总时长 = 已记录时长 + 偏移；之后的新专注继续叠加在目标值之上。</div>
+        </article>
+        <article class="decision">
+          <div class="decision-top"><span class="decision-num">04</span><span class="tag-confirmed">已确认</span></div>
+          <h3>正计时：无限时自由计时</h3>
+          <p>正计时从 00:00 开始向上累计，不设目标时间、不限时长；用户手动结束并记录，满 1 分钟才计入统计。</p>
+          <div class="decision-note">因此「自定义时间」只作用于倒计时与番茄钟；正计时保持纯粹、无压力的自由计时。</div>
+        </article>
+      </div>
+
+      <div class="defaults">
+        <h3 class="defaults-head"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>以下 6 项是我建议的默认方案，请在审批时一并确认</h3>
+        <p class="defaults-sub">有异议不需要重写整份大纲，直接指出字母编号和修改意见即可。</p>
+        <ul class="defaults-list">
+          <li><span class="letter">A</span><span><strong>名称与包名：</strong>应用名暂定「番茄专注」，包名 <code>com.focuspomodoro.app</code>，中文界面。</span></li>
+          <li><span class="letter">B</span><span><strong>主题色：</strong>5 套预设——番茄红（默认）、青瓷、靛青、琥珀、紫藤；同时生成浅色/深色语义角色，深色模式跟随系统。</span></li>
+          <li><span class="letter">C</span><span><strong>提醒声音：</strong>3 个内置提示音（清脆铃、木质敲击、柔和钟声）+ 从本机选择音频（mp3 / m4a / wav / ogg）。</span></li>
+          <li><span class="letter">D</span><span><strong>默认番茄参数：</strong>专注 25 分、短休 5 分、长休 15 分、每 4 个番茄长休；四项都可在应用内自定义。</span></li>
+          <li><span class="letter">E</span><span><strong>统计计入：</strong>三种模式都计入；暂停不计；番茄钟只计专注阶段；提前结束满 1 分钟按实际计；跨午夜按结束日归属。</span></li>
+          <li><span class="letter">F</span><span><strong>后台计时：</strong>离开页面或锁屏后继续计时；通知栏提供暂停 / 继续 / 结束；Android 13+ 首次使用会申请通知权限。</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 02 Structure ============ -->
+  <section class="section" id="structure">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">02 / 信息架构</p>
+        <h2 class="section-title">一个侧栏，四个目的地</h2>
+        <p class="section-desc">导航只回答「我在哪」，动作只回答「现在做什么」。侧栏负责切换四个顶层目的地；开始、暂停、添加、删除等动作全部留在内容区。</p>
+      </div>
+      <div class="split">
+        <div class="arch" role="img" aria-label="侧边栏布局示意图：左侧为 80dp 侧栏，专注、倒数日、统计三个导航项整组垂直居中，设置固定在底部；右侧为顶部应用栏和可滚动内容区。">
+          <div class="arch-rail">
+            <div class="arch-rail-dim">80dp</div>
+            <div class="arch-center">
+              <div class="arch-item active"><span class="arch-ind"><svg class="icon"><use href="#i-focus"/></svg></span><span>专注</span></div>
+              <div class="arch-item"><span class="arch-ind"><svg class="icon"><use href="#i-calendar"/></svg></span><span>倒数日</span></div>
+              <div class="arch-item"><span class="arch-ind"><svg class="icon"><use href="#i-chart"/></svg></span><span>统计</span></div>
+            </div>
+            <div class="arch-bottom">
+              <div class="arch-item"><span class="arch-ind"><svg class="icon"><use href="#i-tune"/></svg></span><span>设置</span></div>
+            </div>
+          </div>
+          <div class="arch-main">
+            <div class="arch-topbar"><span>页面标题</span><span class="arch-dim">Small top app bar · 64dp</span></div>
+            <div class="arch-content" aria-hidden="true">
+              <div class="arch-seg"><span></span><span></span><span></span></div>
+              <div class="arch-ring-small"></div>
+              <div class="arch-skel w60"></div>
+              <div class="arch-btn"></div>
+            </div>
+          </div>
+        </div>
+        <ul class="rules-list">
+          <li><span class="rule-ico"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg></span><div><h4>中部一组，整组垂直居中</h4><p>三个主导航在侧栏的整个高度内居中，而不是在「扣除底部设置后的剩余空间」里居中；设置固定在底部安全区上方 12dp，分组清晰。</p></div></li>
+          <li><span class="rule-ico"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><div><h4>选中态沿用 M3 导航项语义</h4><p>56 × 32dp 胶囊指示器 + <code>secondaryContainer</code> 填充 + 图标/标签变化 + 标签加粗；不只靠颜色表达选中。</p></div></li>
+          <li><span class="rule-ico"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg></span><div><h4>宽度自适应</h4><p>紧凑窗口（&lt; 600dp）侧栏 80dp；中等及以上（≥ 600dp）侧栏 104dp，内容最大宽度 760dp 居中；横屏、分屏、折叠屏保持同一结构，不拉伸成空荡的大屏。</p></div></li>
+          <li><span class="rule-ico"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span><div><h4>边到边与系统栏</h4><p>侧栏与内容区背景延伸到系统栏后方；导航项、顶栏标题、底部设置避开状态栏、挖孔与手势条。内容区使用 Small top app bar，标题左对齐。</p></div></li>
+          <li><span class="rule-ico"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg></span><div><h4>切换页面不打断计时</h4><p>计时状态独立于页面存在：去统计页看一眼再回来，倒计时/番茄钟/正计时都保持运行；只有返回专注页才显示实时数字。</p></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 03 Pages ============ -->
+  <section class="section" id="pages">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">03 / 页面大纲</p>
+        <h2 class="section-title">四个页面，各自只做一件事</h2>
+        <p class="section-desc">下面是每个目的地的结构、规则与边界。组件选择以用途为准：模式切换用分段按钮，独立开关用 Switch，时间调整用底部弹层，校准用对话框，删除用确认对话框。</p>
+      </div>
+
+      <article class="spec-row">
+        <div class="spec-head">
+          <span class="spec-num">3.1</span>
+          <h3>专注</h3>
+          <p class="spec-purpose">选择模式、设定时长、开始一段不被打扰的时间。这是应用的核心页面。</p>
+          <span class="spec-tag">核心页面 · 三种模式</span>
+        </div>
+        <div class="spec-body">
+          <div class="spec-col">
+            <h4>布局与组件</h4>
+            <ol class="spec-list numbered">
+              <li>顶栏标题「专注」。</li>
+              <li>M3 分段按钮：倒计时 / 番茄钟 / 正计时，等宽三段；选中态为 <code>secondaryContainer</code> + 加粗，窄宽度不放图标，给字体放大留空间。</li>
+              <li>200dp 环形进度 + Display Large 等宽数字。倒计时与番茄钟按剩余比例收缩；正计时显示 60 秒扫盘环，表达「循环计时、不限时」。</li>
+              <li>状态行：当前阶段 / 暂停 / 完成，以及提醒音状态与番茄周期圆点。</li>
+              <li>主按钮（Filled，52dp 高）+ 次按钮（Outlined，48dp 高）：开始 / 暂停 / 继续 / 结束 / 调整时长。</li>
+            </ol>
+          </div>
+          <div class="spec-col">
+            <h4>规则与状态</h4>
+            <ul class="spec-list">
+              <li><strong>倒计时：</strong>默认 25 分钟；可调 1 分钟–23 小时 59 分；快捷预设 5 / 15 / 25 / 45 / 60 分钟。</li>
+              <li><strong>番茄钟：</strong>默认 25 / 5 / 15，每 4 个番茄长休；专注 1–120 分、短休 1–60 分、长休 1–120 分、间隔 2–8 个，全部可调。</li>
+              <li><strong>正计时：</strong>从 00:00 自由累计，不限时；主按钮开始 / 暂停，次按钮「结束并记录」。</li>
+              <li><strong>防误触：</strong>计时中或暂停时禁用模式切换与时长调整；回到空闲态后恢复。</li>
+              <li><strong>完成反馈：</strong>若对应提醒音开启则播放；前台弹出完成对话框（再来一次 / 开始休息 / 稍后），后台发通知。</li>
+              <li><strong>提前结束：</strong>实际运行 ≥ 1 分钟才记录（四舍五入到分钟），否则提示「不足 1 分钟，本次不计入统计」。</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="spec-row">
+        <div class="spec-head">
+          <span class="spec-num">3.2</span>
+          <h3>倒数日</h3>
+          <p class="spec-purpose">记录值得期待或纪念的日期，用最少的信息一眼看到「还有多久」。</p>
+          <span class="spec-tag">完整事件管理</span>
+        </div>
+        <div class="spec-body">
+          <div class="spec-col">
+            <h4>布局与组件</h4>
+            <ol class="spec-list numbered">
+              <li>顶栏标题「倒数日」；概览行显示「x 个即将到来 · x 个已过去」。</li>
+              <li>一个 <code>surfaceContainerLow</code> 列表容器，行间用分隔线，不给每一行单独套卡片。</li>
+              <li>每行：日期徽章 + 标题与日期 + 右侧大号天数；行底为备注与编辑 / 删除图标按钮（48dp 目标）。</li>
+              <li>右下角 Extended FAB「添加倒数日」；无数据时显示空状态与主按钮。</li>
+              <li>添加 / 编辑使用底部弹层：标题、目标日期（M3 Date picker）、备注；删除使用确认对话框。</li>
+            </ol>
+          </div>
+          <div class="spec-col">
+            <h4>规则与状态</h4>
+            <ul class="spec-list">
+              <li><strong>字段：</strong>标题必填（≤ 30 字），目标日期必选，备注选填（≤ 80 字）；编辑时预填原值。</li>
+              <li><strong>天数：</strong>按本地自然日差值计算；未来显示「N 天后」，当天显示「今天」，过去显示「N 天前」。</li>
+              <li><strong>排序：</strong>未来（含今天）按日期升序在前；已过事件按日期降序排在后面，降低强调。</li>
+              <li><strong>删除：</strong>必须二次确认，文案说明无法撤销；保存 / 删除后用 Snackbar 反馈。</li>
+              <li><strong>边界：</strong>允许选择过去日期（纪念日）；跨年、闰年与月末由日期库按自然日计算，不按 24 小时除以天数。</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="spec-row">
+        <div class="spec-head">
+          <span class="spec-num">3.3</span>
+          <h3>统计</h3>
+          <p class="spec-purpose">一眼看到累计投入与最近 30 天的节奏，不做评判式的红绿排名。</p>
+          <span class="spec-tag">总时长 + 30 天柱状图</span>
+        </div>
+        <div class="spec-body">
+          <div class="spec-col">
+            <h4>布局与组件</h4>
+            <ol class="spec-list numbered">
+              <li>顶栏标题「统计」。</li>
+              <li>总专注时长主容器：标签 + 大号数值 + 说明「历史累计 · 可在设置中校准」。</li>
+              <li>「最近 30 天」柱状图：30 根柱、今天高亮并带圆点与「今天」轴标；点按或键盘选中某天，上方详情行显示「日期 · N 分钟」。</li>
+              <li>三列摘要：30 天累计（小时）、专注天数、30 天日均（分钟）。</li>
+              <li>空状态：没有记录时显示说明与「去专注」按钮，不画假数据。</li>
+            </ol>
+          </div>
+          <div class="spec-col">
+            <h4>规则与状态</h4>
+            <ul class="spec-list">
+              <li><strong>总时长：</strong>所有已记录专注时长之和 + 校准偏移；在设置中校准后立即更新。</li>
+              <li><strong>30 天：</strong>含今天在内的最近 30 个本地自然日；按会话结束日期归属；每日先累加秒数再四舍五入到分钟。</li>
+              <li><strong>计入范围：</strong>三种模式都计入；暂停不计；番茄钟只计专注阶段；休息与不足 1 分钟的放弃不计。</li>
+              <li><strong>可访问性：</strong>每根柱都是可聚焦按钮，带完整无障碍名称；选中值写入文本区域并通过 <code>aria-live</code> 播报，不只靠颜色。</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="spec-row">
+        <div class="spec-head">
+          <span class="spec-num">3.4</span>
+          <h3>设置</h3>
+          <p class="spec-purpose">管理提醒、外观与累计数据；简单开关即时生效，不增加多余的保存步骤。</p>
+          <span class="spec-tag">即时生效 · 分组列表</span>
+        </div>
+        <div class="spec-body">
+          <div class="spec-col">
+            <h4>布局与组件</h4>
+            <ol class="spec-list numbered">
+              <li>顶栏标题「设置」。</li>
+              <li>「声音提醒」分组：倒计时提醒开关、番茄钟提醒开关、提醒声音行（当前值 + 进入选择弹层）。</li>
+              <li>「外观」分组：主题色 5 个色板，选中带对勾与外圈；下方显示当前主题名与「深色模式跟随系统」说明。</li>
+              <li>「数据」分组：调整总专注时长行（当前值 + 打开输入对话框），附一行口径说明。</li>
+              <li>底部版本号。</li>
+            </ol>
+          </div>
+          <div class="spec-col">
+            <h4>规则与状态</h4>
+            <ul class="spec-list">
+              <li><strong>即时生效：</strong>开关、主题色、声音选择立即生效并持久化；只有时间设置与总时长校准使用弹层内的「保存」。</li>
+              <li><strong>提醒声音：</strong>3 个内置 + 从本机选择音频；系统文件选择器授予持久读取权限，无需存储权限；可选后可试听；文件失效时回退默认并提示。</li>
+              <li><strong>主题色：</strong>5 套预设种子生成完整 M3 色板；浅色与深色下主色、容器、表面、描边同步重算，对比度保持达标。</li>
+              <li><strong>调整总时长：</strong>输入小时与分钟（0–99,999 小时 59 分）；只校准累计值，不改 30 天图；非法输入就地报错并保留已填内容。</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+  <!-- ============ 04 Prototype ============ -->
+  <section class="section" id="prototype">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">04 / 可交互原型</p>
+        <h2 class="section-title">直接点一点，比看文字更快</h2>
+        <p class="section-desc">下面是一台 360 × 780dp 视口的可交互原型。侧边栏可以切换页面，计时会真实运行；倒数日可增删改，统计与设置实时联动。原型内为演示数据，APK 首次安装从 0 开始；原型的日期字段用浏览器原生日期输入模拟，APK 中替换为 M3 日期选择器。</p>
+      </div>
+      <div class="proto-shell">
+        <div class="proto-grid">
+          <div class="phone-col">
+            <div class="phone-frame">
+              <div class="phone-screen" id="phone" data-mode="light">
+                <div class="statusbar" aria-hidden="true">
+                  <div class="sb-rail"></div>
+                  <div class="sb-main">
+                    <span>9:41</span>
+                    <span class="sb-icons">
+                      <svg class="icon"><use href="#i-signal"/></svg>
+                      <svg class="icon"><use href="#i-wifi"/></svg>
+                      <svg class="icon"><use href="#i-battery"/></svg>
+                    </span>
+                  </div>
+                </div>
+                <div class="app-shell">
+                  <nav class="rail" aria-label="主导航">
+                    <div class="rail-center">
+                      <button class="rail-item is-selected" type="button" data-nav="focus" aria-current="page">
+                        <span class="ind"><svg class="icon" aria-hidden="true"><use href="#i-focus"/></svg></span><span>专注</span>
+                      </button>
+                      <button class="rail-item" type="button" data-nav="days">
+                        <span class="ind"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg></span><span>倒数日</span>
+                      </button>
+                      <button class="rail-item" type="button" data-nav="stats">
+                        <span class="ind"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg></span><span>统计</span>
+                      </button>
+                    </div>
+                    <div class="rail-bottom">
+                      <button class="rail-item" type="button" data-nav="settings">
+                        <span class="ind"><svg class="icon" aria-hidden="true"><use href="#i-tune"/></svg></span><span>设置</span>
+                      </button>
+                    </div>
+                  </nav>
+                  <div class="content">
+                    <div class="top-app-bar"><h2 id="pageTitle">专注</h2></div>
+                    <div class="page-scroll" id="pageScroll">
+                      <!-- Focus page -->
+                      <section class="page" data-page="focus" aria-label="专注页面">
+                        <div class="segmented" role="radiogroup" aria-label="专注模式" id="modeGroup">
+                          <button class="seg-btn is-selected" type="button" role="radio" aria-checked="true" data-mode="countdown">倒计时</button>
+                          <button class="seg-btn" type="button" role="radio" aria-checked="false" data-mode="pomodoro">番茄钟</button>
+                          <button class="seg-btn" type="button" role="radio" aria-checked="false" data-mode="stopwatch">正计时</button>
+                        </div>
+                        <div class="focus-body">
+                          <div class="timer-stage">
+                            <div class="ring-wrap">
+                              <svg class="ring" viewBox="0 0 200 200" aria-hidden="true">
+                                <circle class="ring-track" cx="100" cy="100" r="88"/>
+                                <circle class="ring-progress" id="ringProgress" cx="100" cy="100" r="88"/>
+                              </svg>
+                              <div class="ring-center"><div class="time-display" id="timeDisplay">25:00</div></div>
+                            </div>
+                            <div class="cycle-dots" id="cycleDots" hidden aria-hidden="true"></div>
+                            <div class="timer-status" id="timerStatus" aria-live="polite">准备开始</div>
+                            <div class="timer-helper" id="timerHelper">结束后播放：清脆铃</div>
+                          </div>
+                          <div class="timer-actions">
+                            <button class="btn btn-primary" id="primaryTimerBtn" type="button">
+                              <svg class="icon" aria-hidden="true"><use id="primaryTimerIcon" href="#i-play"/></svg><span id="primaryTimerLabel">开始</span>
+                            </button>
+                            <button class="btn btn-outlined" id="secondaryTimerBtn" type="button">调整时长</button>
+                          </div>
+                        </div>
+                      </section>
+
+                      <!-- Days page -->
+                      <section class="page" data-page="days" aria-label="倒数日页面" hidden>
+                        <div class="days-summary" id="daysSummary"></div>
+                        <div class="days-list" id="daysList"></div>
+                        <div class="empty-state" id="daysEmpty" hidden>
+                          <div class="empty-icon"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg></div>
+                          <h3>还没有倒数日</h3>
+                          <p>记下一个期待的日子，它会告诉你还有多久。</p>
+                          <button class="btn btn-primary" type="button" id="emptyAddBtn"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>添加倒数日</button>
+                        </div>
+                      </section>
+
+                      <!-- Stats page -->
+                      <section class="page" data-page="stats" aria-label="统计页面" hidden>
+                        <div class="stat-hero">
+                          <div class="stat-hero-label">总专注时长</div>
+                          <div class="stat-hero-value" id="totalFocusValue">128 小时 40 分</div>
+                          <div class="stat-hero-sub">历史累计 · 可在设置中校准</div>
+                        </div>
+                        <div class="stats-head"><h3>最近 30 天</h3><span>单位：分钟</span></div>
+                        <div class="chart-card">
+                          <div class="chart-detail" id="chartDetail" aria-live="polite">今天 · 45 分钟</div>
+                          <div class="chart" id="focusChart" role="group" aria-label="最近 30 天每日专注时长柱状图"></div>
+                          <div class="chart-axis" id="chartAxis" aria-hidden="true"></div>
+                        </div>
+                        <div class="metrics-strip">
+                          <div class="metric"><div class="metric-label">30 天累计</div><div class="metric-value"><b id="metric30">28.3</b><span class="metric-unit">小时</span></div></div>
+                          <div class="metric"><div class="metric-label">专注天数</div><div class="metric-value"><b id="metricDays">22</b><span class="metric-unit">天</span></div></div>
+                          <div class="metric"><div class="metric-label">30 天日均</div><div class="metric-value"><b id="metricAvg">56.7</b><span class="metric-unit">分钟</span></div></div>
+                        </div>
+                      </section>
+
+                      <!-- Settings page -->
+                      <section class="page" data-page="settings" aria-label="设置页面" hidden>
+                        <div class="section-label">声音提醒</div>
+                        <div class="list-surface">
+                          <div class="list-row">
+                            <span class="row-icon"><svg class="icon" aria-hidden="true"><use href="#i-volume"/></svg></span>
+                            <div class="row-text"><div class="row-title" id="soundCountdownLabel">倒计时提醒</div><div class="row-sub" id="soundCountdownSub">倒计时结束时播放声音</div></div>
+                            <button class="switch" type="button" role="switch" aria-checked="true" aria-labelledby="soundCountdownLabel" aria-describedby="soundCountdownSub" data-switch="soundCountdown"><span class="switch-track"><span class="switch-thumb"></span></span></button>
+                          </div>
+                          <div class="divider"></div>
+                          <div class="list-row">
+                            <span class="row-icon"><svg class="icon" aria-hidden="true"><use href="#i-focus"/></svg></span>
+                            <div class="row-text"><div class="row-title" id="soundPomodoroLabel">番茄钟提醒</div><div class="row-sub" id="soundPomodoroSub">阶段结束时播放声音</div></div>
+                            <button class="switch" type="button" role="switch" aria-checked="true" aria-labelledby="soundPomodoroLabel" aria-describedby="soundPomodoroSub" data-switch="soundPomodoro"><span class="switch-track"><span class="switch-thumb"></span></span></button>
+                          </div>
+                          <div class="divider"></div>
+                          <button class="list-row row-clickable" id="soundRow" type="button">
+                            <span class="row-icon"><svg class="icon" aria-hidden="true"><use href="#i-music"/></svg></span>
+                            <div class="row-text"><div class="row-title">提醒声音</div><div class="row-sub" id="soundRowSub">清脆铃</div></div>
+                            <svg class="icon row-trailing" aria-hidden="true"><use href="#i-chevron"/></svg>
+                          </button>
+                        </div>
+                        <div class="section-label">外观</div>
+                        <div class="list-surface">
+                          <div class="swatch-block">
+                            <div class="row-title">主题色</div>
+                            <div class="row-sub" id="themeRowSub">番茄红 · 深色模式跟随系统</div>
+                            <div class="swatches" role="radiogroup" aria-label="主题色" id="swatches">
+                              <button class="swatch is-selected" type="button" role="radio" aria-checked="true" data-theme-id="tomato" aria-label="番茄红"><span class="dot" style="background:#A43B24"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span></button>
+                              <button class="swatch" type="button" role="radio" aria-checked="false" data-theme-id="celadon" aria-label="青瓷"><span class="dot" style="background:#2A685F"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span></button>
+                              <button class="swatch" type="button" role="radio" aria-checked="false" data-theme-id="indigo" aria-label="靛青"><span class="dot" style="background:#415D9B"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span></button>
+                              <button class="swatch" type="button" role="radio" aria-checked="false" data-theme-id="amber" aria-label="琥珀"><span class="dot" style="background:#855300"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span></button>
+                              <button class="swatch" type="button" role="radio" aria-checked="false" data-theme-id="violet" aria-label="紫藤"><span class="dot" style="background:#69509F"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span></button>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="section-label">数据</div>
+                        <div class="list-surface">
+                          <button class="list-row row-clickable" id="adjustTotalRow" type="button">
+                            <span class="row-icon"><svg class="icon" aria-hidden="true"><use href="#i-history"/></svg></span>
+                            <div class="row-text"><div class="row-title">调整总专注时长</div><div class="row-sub" id="adjustTotalSub">当前累计 128 小时 40 分</div></div>
+                            <svg class="icon row-trailing" aria-hidden="true"><use href="#i-chevron"/></svg>
+                          </button>
+                        </div>
+                        <p class="settings-footnote">仅校准历史累计总时长，不改动最近 30 天记录。</p>
+                        <div class="version-line">番茄专注 1.0.0 · Material 3</div>
+                      </section>
+                    </div>
+                    <button class="fab" id="addEventBtn" type="button" hidden>
+                      <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg><span>添加倒数日</span>
+                    </button>
+                  </div>
+                </div>
+                <div class="gesturebar" aria-hidden="true"><div class="gb-rail"></div><div class="gb-main"><span></span></div></div>
+                <div class="overlay-root" id="overlayRoot"></div>
+                <div class="snackbar-host" id="snackbarHost" aria-live="polite" aria-atomic="true"></div>
+              </div>
+            </div>
+            <p class="phone-caption">360 × 780dp 视口预览。侧栏 80dp，中部三项整组垂直居中，设置固定底部。</p>
+          </div>
+
+          <aside class="review-panel" aria-label="原型审阅说明">
+            <div id="reviewDynamic"></div>
+            <div class="panel-block">
+              <h4>建议审阅路径</h4>
+              <ol class="review-steps">
+                <li><b>专注：</b>切换三种模式，点「调整时长」；开始计时后离开页面再回来。</li>
+                <li><b>倒数日：</b>添加一条、编辑一条、删除一条，看空状态。</li>
+                <li><b>统计：</b>点不同柱子看详情；完成一次专注后回来看今天的变化。</li>
+                <li><b>设置：</b>关掉提醒音、换主题色、校准总时长，再回统计对照。</li>
+              </ol>
+            </div>
+            <div class="panel-note">原型内为演示数据；计时真实运行。完成一次专注或结束一次正计时，会把时长写入「今天」并更新总专注时长。页面顶部的「深色预览」可同时切换文档与原型的浅色 / 深色。</div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 05 Visual system ============ -->
+  <section class="section" id="visual">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">05 / 视觉系统</p>
+        <h2 class="section-title">用语义角色思考，而不是散落的色值</h2>
+        <p class="section-desc">颜色、字体、形状与动效都从 M3 的语义角色出发。主题色只决定「种子」，主色、容器、表面、描边等角色由种子推导，浅色与深色共用同一套语义。</p>
+      </div>
+
+      <div class="visual-block">
+        <div class="visual-block-head">
+          <h3>颜色：当前主题的语义角色</h3>
+          <p>切换原型里的主题色，下面的色板会同步更新；每块显示角色名、用途与十六进制值。</p>
+        </div>
+        <div class="token-grid" id="tokenGrid" aria-live="polite"></div>
+        <div class="seed-row" aria-label="五套主题种子色">
+          <span class="seed-chip"><span class="seed-dot" style="background:#B5472E"></span>番茄红 · 默认</span>
+          <span class="seed-chip"><span class="seed-dot" style="background:#2F6F65"></span>青瓷</span>
+          <span class="seed-chip"><span class="seed-dot" style="background:#3F5C9C"></span>靛青</span>
+          <span class="seed-chip"><span class="seed-dot" style="background:#9A6412"></span>琥珀</span>
+          <span class="seed-chip"><span class="seed-dot" style="background:#6B52A3"></span>紫藤</span>
+        </div>
+        <div class="visual-grid">
+          <div class="info-panel">
+            <h3><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>为什么不是直接换一个主色</h3>
+            <p>只替换 <code>primary</code> 会让容器、文字、表面与描边失去配套关系，深色模式下尤其容易对比度不足。这里每套主题都生成完整的主色、辅助色、第三色、中性色与误差色梯度，再映射到 M3 角色。</p>
+            <p>默认「番茄红」取自番茄与陶土的温度，但避开了误差红的语义范围；错误与删除操作仍使用独立的 <code>error</code> 角色，并始终配有文字或图标。</p>
+          </div>
+          <div class="info-panel">
+            <h3><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>对比度与状态表达</h3>
+            <ul>
+              <li>正文与背景对比度目标 ≥ 4.5:1；图标、描边与图形目标 ≥ 3:1。</li>
+              <li>浅色主题主色对白字约 6.4:1，容器对容器文字约 13:1；深色主题主色约 7.7:1。</li>
+              <li>选中、暂停、今天、错误都不只靠颜色：同时有加粗、对勾、圆点、图标或文字说明。</li>
+              <li>原型与 APK 的色板由同一组种子色生成，APK 使用 Material Color Utilities。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="visual-block">
+        <div class="visual-block-head">
+          <h3>字体：少量角色，拉开层级</h3>
+          <p>系统默认无衬线（Roboto / 思源黑体）；计时数字启用等宽数字，避免跳动。</p>
+        </div>
+        <div class="type-specs">
+          <div class="type-row">
+            <div class="type-sample t-display">25:00</div>
+            <div class="type-meta"><b>Display Large · 计时数字</b><code>57sp / 64 · 500 · tabular</code><span>只用于专注页的核心倒计时，是整个界面唯一的大号表达。</span></div>
+          </div>
+          <div class="type-row">
+            <div class="type-sample t-headline">128 小时 40 分</div>
+            <div class="type-meta"><b>Headline Medium · 统计总值</b><code>28sp / 36 · 700 · -0.03em</code><span>统计页总专注时长；允许换行，不截断长数值。</span></div>
+          </div>
+          <div class="type-row">
+            <div class="type-sample t-title">项目上线</div>
+            <div class="type-meta"><b>Title Medium / Large · 列表标题与对话框</b><code>16–22sp / 24–28 · 600–700</code><span>倒数日标题、对话框标题、顶栏标题按层级递减。</span></div>
+          </div>
+          <div class="type-row">
+            <div class="type-sample t-body">提前结束满 1 分钟才会计入统计，暂停的时间不算。</div>
+            <div class="type-meta"><b>Body Medium · 正文与说明</b><code>14sp / 20 · 500</code><span>说明文字使用 onSurfaceVariant，保持可读而不抢主内容。</span></div>
+          </div>
+          <div class="type-row">
+            <div class="type-sample t-label">开始专注 · 调整时长 · 添加倒数日</div>
+            <div class="type-meta"><b>Label Large / Medium · 按钮与标签</b><code>14sp / 20 · 700 · 12sp / 16 · 600</code><span>按钮用 Label Large；导航标签、图表轴与辅助信息用 Label Medium。</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="visual-block">
+        <div class="visual-block-head">
+          <h3>形状：按角色使用圆角</h3>
+          <p>不是所有东西都做成胶囊；圆角差异只在表达层级与组件身份时出现。</p>
+        </div>
+        <div class="shape-grid">
+          <div class="shape-item"><div class="shape-box" style="border-radius:4px"></div><b>4dp</b><span>文本输入框</span></div>
+          <div class="shape-item"><div class="shape-box" style="border-radius:8px"></div><b>8dp</b><span>预设 Chip、徽章</span></div>
+          <div class="shape-item"><div class="shape-box" style="border-radius:12px"></div><b>12dp</b><span>小容器、菜单</span></div>
+          <div class="shape-item"><div class="shape-box" style="border-radius:16px"></div><b>16dp</b><span>列表容器、FAB</span></div>
+          <div class="shape-item"><div class="shape-box" style="border-radius:28px"></div><b>28dp</b><span>对话框、底部弹层</span></div>
+          <div class="shape-item"><div class="shape-box" style="border-radius:999px"></div><b>Full</b><span>按钮、导航指示器、开关</span></div>
+        </div>
+        <div class="visual-grid">
+          <div class="info-panel">
+            <h3><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg>间距与高度</h3>
+            <ul>
+              <li>4dp 基准：常用 4 / 8 / 12 / 16 / 24 / 32 / 48；页面左右 16dp，分组间距 16–24dp。</li>
+              <li>侧栏 80dp；顶栏 64dp（原型为紧凑视口略作 56dp，APK 以 64dp 为准）；主要按钮 52dp 高，其他按钮与图标目标至少 48dp。</li>
+              <li>层级主要靠表面色与间距：<code>surface</code> 页面底、<code>surfaceContainerLow</code> 列表/图表、<code>surfaceContainer</code> 强调容器；只有 FAB、对话框与底部弹层带明显阴影。</li>
+            </ul>
+          </div>
+          <div class="info-panel">
+            <h3><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>动效：只解释变化</h3>
+            <ul>
+              <li>导航切换：指示器淡入与内容 180ms 交叉过渡，保持空间连续，不做整页飞入。</li>
+              <li>环形进度：250ms 线性追随真实剩余时间，不为了好看而缓动。</li>
+              <li>底部弹层 260ms 自下而上；对话框 200ms 轻微缩放淡入；开关与色板 200ms 状态过渡。</li>
+              <li>尊重系统「减少动态效果」：关闭过渡与缩放，状态变化仍由文字、图标与位置清楚表达。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ============ 06 Rules ============ -->
+  <section class="section" id="rules">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">06 / 规则与边界</p>
+        <h2 class="section-title">先把口径说清楚，再写代码</h2>
+        <p class="section-desc">统计最怕「看起来对、加起来不对」。下面把计入规则、数据模型与异常降级写成可测试的约定，APK 阶段的单元测试将逐条覆盖。</p>
+      </div>
+
+      <h3 class="sub-head"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>统计计入规则</h3>
+      <div class="table-wrap">
+        <table class="data">
+          <thead><tr><th>场景</th><th>是否计入</th><th>记录值</th></tr></thead>
+          <tbody>
+            <tr><td>倒计时自然完成</td><td><span class="yes">计入</span></td><td>设定的倒计时时长</td></tr>
+            <tr><td>倒计时提前结束</td><td><span class="yes">≥ 1 分钟计入</span></td><td>实际运行时长（不含暂停），四舍五入到分钟</td></tr>
+            <tr><td>番茄钟 · 专注阶段完成</td><td><span class="yes">计入</span></td><td>设定的专注时长</td></tr>
+            <tr><td>番茄钟 · 专注阶段提前结束</td><td><span class="yes">≥ 1 分钟计入</span></td><td>实际运行时长（不含暂停），四舍五入到分钟</td></tr>
+            <tr><td>番茄钟 · 休息阶段（完成或跳过）</td><td><span class="no">不计入</span></td><td>—</td></tr>
+            <tr><td>正计时手动结束</td><td><span class="yes">≥ 1 分钟计入</span></td><td>实际运行时长（不含暂停），四舍五入到分钟</td></tr>
+            <tr><td>暂停时段</td><td><span class="no">不计入</span></td><td>—</td></tr>
+            <tr><td>设置中校准总时长</td><td><span class="no">仅影响总时长</span></td><td>总时长 = 已记录时长 + 校准偏移；最近 30 天图不变</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="sub-head"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg>数据模型</h3>
+      <div class="table-wrap">
+        <table class="data">
+          <thead><tr><th>存储</th><th>关键字段</th><th>说明</th></tr></thead>
+          <tbody>
+            <tr><td><code>focus_sessions</code><br>Room</td><td>id, mode, started_at, ended_at, duration_sec, completed</td><td>每次计入统计的专注会话；按 <code>ended_at</code> 的本地日期归入 30 天图。</td></tr>
+            <tr><td><code>countdown_events</code><br>Room</td><td>id, title, target_date, note, created_at, updated_at</td><td>倒数日事件；<code>target_date</code> 为本地日期（不含时分），天数按自然日差值计算。</td></tr>
+            <tr><td><code>settings</code><br>DataStore</td><td>sound_countdown, sound_pomodoro, sound_uri, theme_seed, countdown_min, pomodoro_focus_min, pomodoro_short_min, pomodoro_long_min, pomodoro_interval, total_offset_ms</td><td>所有设置即时持久化；自定义音频保存系统选择器授予的持久 URI。</td></tr>
+            <tr><td><code>timer_state</code><br>DataStore</td><td>mode, status, phase, end_at_wall, remaining_ms, elapsed_ms, cycle_done</td><td>运行中状态快照；用于进程重建、异常退出后的恢复与时间校准。</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="sub-head"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>边界与降级</h3>
+      <ul class="note-list">
+        <li><strong>跨午夜：</strong>会话按结束日期归属，不拆分到两个自然日；统计页的「今天」始终指本机当前日期。</li>
+        <li><strong>系统时间被修改：</strong>运行中计时用单调时钟（<code>elapsedRealtime</code>）计算，不受用户改时间影响；墙上时钟仅用于记录与归属。</li>
+        <li><strong>进程被杀或设备重启：</strong>前台服务 + 精确闹钟双保险；重新打开时按持久化快照与时间戳校准，不丢失已写入的专注记录。</li>
+        <li><strong>通知权限被拒：</strong>计时与提醒音仍可工作，只是通知栏不显示；首次开始计时与设置页解释用途，不反复弹窗打扰。</li>
+        <li><strong>精确闹钟未授权：</strong>前台服务继续计时，提醒可能延迟数秒；首次遇到时给出一次性说明与系统设置入口。</li>
+        <li><strong>自定义音频失效：</strong>文件被移动、删除或 URI 授权失效时，自动回退到默认提示音，并在设置页提示重新选择。</li>
+        <li><strong>字体放大：</strong>允许按钮、列表行与对话框增高并换行；分段按钮不放图标，确保 200% 字号下三个模式名仍完整可点。</li>
+        <li><strong>删除与清空：</strong>删除倒数日必须确认；校准总时长不清空任何会话记录；应用不提供「一键清空全部数据」的隐蔽入口。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 07 Tech ============ -->
+  <section class="section" id="tech">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">07 / 实现与交付</p>
+        <h2 class="section-title">Kotlin + Compose，原生 Material 3</h2>
+        <p class="section-desc">用原生 Android 实现，而不是套壳网页：计时、前台服务、通知操作、精确闹钟与系统文件选择器都能按 Android 的方式正确工作，M3 组件与动效也更自然。</p>
+      </div>
+      <div class="stack-grid">
+        <div class="stack-card">
+          <h3><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>界面与导航</h3>
+          <p>单 Activity + Jetpack Compose。侧栏用自定义容器承载 M3 NavigationRailItem 的语义与状态；四页用 Navigation Compose 管理；全面 edge-to-edge 并处理系统栏 Insets；按 600dp / 840dp 断点适配。</p>
+          <p>主题用 Material 3 <code>MaterialTheme</code> 与 Material Color Utilities 从种子生成完整色板，浅色 / 深色跟随系统。</p>
+        </div>
+        <div class="stack-card">
+          <h3><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg>状态与数据</h3>
+          <p>MVVM + StateFlow。TimerEngine 用单调时钟统一计算倒计时、番茄钟与正计时，UI 只订阅状态；Room 保存会话与倒数日，DataStore 保存设置与计时快照。</p>
+          <p>统计与校准逻辑放在领域层，纯 Kotlin 实现，便于用 JVM 单元测试覆盖。</p>
+        </div>
+        <div class="stack-card">
+          <h3><svg class="icon" aria-hidden="true"><use href="#i-volume"/></svg>后台与提醒</h3>
+          <p>运行中启动 Foreground Service 保持计时与常驻通知，通知提供暂停 / 继续 / 结束；AlarmManager 在结束时刻精确触发提醒；提醒音走闹钟音频流。</p>
+          <p>自定义声音用 Storage Access Framework 选择并持久授权；试听与提醒播放同一套解码逻辑。</p>
+        </div>
+      </div>
+      <div class="tech-chips" aria-label="主要技术栈">
+        <span class="tech-chip">Kotlin</span><span class="tech-chip">Jetpack Compose</span><span class="tech-chip">Material 3</span><span class="tech-chip">Navigation Compose</span><span class="tech-chip">Room</span><span class="tech-chip">DataStore</span><span class="tech-chip">Coroutines / Flow</span><span class="tech-chip">Material Color Utilities</span><span class="tech-chip">Foreground Service</span><span class="tech-chip">AlarmManager</span><span class="tech-chip">NotificationCompat</span><span class="tech-chip">Storage Access Framework</span>
+      </div>
+      <div class="deliver-grid">
+        <div class="stack-card">
+          <h3><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg>构建与验证</h3>
+          <p>本机目前没有 JDK / Gradle / Android SDK（已检查）。批准后将安装便携构建链（JDK 17+、Android 命令行工具、平台与构建工具、Gradle），再创建工程。</p>
+          <p>交付可安装的已签名 release APK 与 debug 包，附源码与构建说明。验证包括：Gradle 构建通过、计时引擎 / 统计口径 / 校准 / 倒数日单元测试通过、APK 签名与包结构检查；若本机环境可运行模拟器，再补一轮冒烟截图，否则提供真机安装步骤。</p>
+        </div>
+        <div class="stack-card">
+          <h3><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>权限与隐私</h3>
+          <ul>
+            <li><strong>通知：</strong>Android 13+ 首次开始计时或进入设置时按需申请。</li>
+            <li><strong>精确闹钟：</strong>Android 12+ 按需引导；未授权时降级为前台服务计时。</li>
+            <li><strong>前台服务：</strong>仅计时进行中出现常驻通知。</li>
+            <li><strong>所选音频：</strong>由系统文件选择器授予持久读取权限，不申请存储权限。</li>
+            <li><strong>数据：</strong>全部保存在本机；不联网、不收集分析数据、不上传任何内容。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 08 Acceptance ============ -->
+  <section class="section" id="acceptance">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">08 / 验收</p>
+        <h2 class="section-title">怎样算做完</h2>
+        <p class="section-desc">功能验收逐项对应上面的需求与已确认决策；设计与可访问性验收对应 Material Design 3 的硬性要求。APK 交付时我会按这份清单自检并汇报结果。</p>
+      </div>
+      <div class="accept-grid">
+        <div class="accept-panel">
+          <h3><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>功能验收</h3>
+          <ul class="check-list">
+            <li><span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span>侧栏：中部三项整组垂直居中；设置固定底部；选中态明确；切换页面不打断计时。</span></li>
+            <li><span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span>专注：三种模式可切换；倒计时与番茄钟可自定义时间；正计时无限时；暂停 / 继续 / 结束 / 完成状态正确。</span></li>
+            <li><span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span>提醒：倒计时与番茄钟开关分别生效；内置与自定义声音可选、可试听；关闭后不播放。</span></li>
+            <li><span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span>倒数日：增删改、天数计算、排序、空状态、删除确认全部可用。</span></li>
+            <li><span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span>统计：总时长、30 天柱状图、选中详情正确；校准总时长不改变 30 天图；新专注继续叠加。</span></li>
+            <li><span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span>设置：主题色即时切换并在重启后保持；所有设置持久化。</span></li>
+            <li><span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span>后台：锁屏 / 切后台继续计时；通知操作可用；完成时提醒准时。</span></li>
+            <li><span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span>构建：APK 可安装、冷启动无崩溃；横屏 / 分屏 / 600dp 以上宽度布局正常。</span></li>
+          </ul>
+        </div>
+        <div class="accept-panel">
+          <h3><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>M3 与可访问性验收</h3>
+          <ul class="check-list">
+            <li><span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span>颜色全部来自语义角色；浅色 / 深色与 5 套主题的正文对比度 ≥ 4.5:1，图形 ≥ 3:1。</span></li>
+            <li><span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span>所有交互目标 ≥ 48dp；图标按钮与开关有可访问名称；对话框与弹层管理焦点并支持返回键 / Esc 关闭。</span></li>
+            <li><span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span>选中、暂停、今天、错误、删除等状态不只靠颜色表达。</span></li>
+            <li><span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span>字体放大到 200% 时关键操作不被截断（APK 阶段用系统字号实测）。</span></li>
+            <li><span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span>动效克制并尊重「减少动态效果」；计时数字不因每秒刷新而触发读屏播报。</span></li>
+            <li><span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span>组件语义正确：分段按钮用于模式、Switch 用于独立开关、弹层用于补充输入、对话框只用于需要打断的确认 / 校准。</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="audit" aria-label="设计自检评分">
+        <span class="audit-label">设计自检 15 / 16</span>
+        <span class="audit-item">任务清晰 <b>2</b></span>
+        <span class="audit-item">信息层级 <b>2</b></span>
+        <span class="audit-item">组件语义 <b>2</b></span>
+        <span class="audit-item">令牌纪律 <b>2</b></span>
+        <span class="audit-item is-partial">自适应 <b>1</b></span>
+        <span class="audit-item">状态与反馈 <b>2</b></span>
+        <span class="audit-item">可访问性 <b>2</b></span>
+        <span class="audit-item">表达克制 <b>2</b></span>
+      </div>
+      <ul class="note-list" style="margin-top:12px">
+        <li><strong>为什么自适应只记 1 分：</strong>宽屏与横屏规范已经定义，但本原型只展示 360 × 780dp 紧凑视口；需在 APK 阶段用 600dp / 840dp 与横屏实测后再改为 2 分。</li>
+        <li><strong>可访问性为何记 2 分：</strong>原型已落实焦点样式、键盘操作、48dp 目标、文本详情与减少动效；APK 阶段仍需用 TalkBack 与系统字号再实测一次。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 09 Approval ============ -->
+  <section class="section" id="approval">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">09 / 审批</p>
+        <h2 class="section-title">等待你的决定</h2>
+        <p class="section-desc">到这里，架构、页面、交互、视觉、统计口径与交付方式都已给出。批准后我再开始安装构建链并制作 APK；在此之前不会生成任何 APK 文件。</p>
+      </div>
+      <div class="approval-box">
+        <div class="approval-head">
+          <h3>审批清单</h3>
+          <button class="copy-btn" id="copyApprovalBtn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span id="copyApprovalText">复制审批回复</span></button>
+        </div>
+        <p>如果认可整份大纲与下面的默认项，直接回复「批准」即可；如果要改，指出字母编号和修改意见，不必重写全文。</p>
+        <pre class="code-block" id="approvalTemplate">批准。按当前大纲与默认方案（A–F）开始制作 APK。
+（如需修改，请把对应字母和意见写在下面，例如：B 改为增加任意取色器；E 改为休息也计入。）</pre>
+        <ul class="pending-list">
+          <li><span class="letter">A</span><span><strong>名称与包名：</strong>「番茄专注」/ <code>com.focuspomodoro.app</code>；如需改名请给出应用名。</span></li>
+          <li><span class="letter">B</span><span><strong>主题色：</strong>5 套预设是否足够？是否需要任意色值取色器？深色跟随系统是否可接受？</span></li>
+          <li><span class="letter">C</span><span><strong>提醒声音：</strong>3 个内置音 + 从本机选择音频，是否符合预期？是否需要录音？</span></li>
+          <li><span class="letter">D</span><span><strong>番茄参数：</strong>默认 25 / 5 / 15 分钟、每 4 个番茄长休，全部可自定义。</span></li>
+          <li><span class="letter">E</span><span><strong>统计规则：</strong>三种模式都计入、暂停不计、只计番茄专注阶段、提前结束满 1 分钟按实际计、跨午夜按结束日归属。</span></li>
+          <li><span class="letter">F</span><span><strong>后台与权限：</strong>锁屏继续计时；通知栏可暂停 / 继续 / 结束；首次使用申请通知权限。</span></li>
+        </ul>
+        <div class="next-steps">
+          <div class="next-step"><b>STEP 01</b><span>安装便携构建链，创建 Compose 工程与语义主题。</span></div>
+          <div class="next-step"><b>STEP 02</b><span>实现计时引擎、前台服务、四个页面与本地持久化。</span></div>
+          <div class="next-step"><b>STEP 03</b><span>运行测试、构建签名 APK，按验收清单自检后交付。</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <span>番茄专注 · 产品与设计大纲 v1.0 · 待审批</span>
+    <span>Material Design 3 语义系统 · 2026-12-20</span>
+  </div>
+</footer>
+<script>
+(function(){
+  'use strict';
+
+  /* ================= Helpers ================= */
+  const $ = (sel, root) => (root || document).querySelector(sel);
+  const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
+  const docEl = document.documentElement;
+  const phone = $('#phone');
+  const overlayRoot = $('#overlayRoot');
+
+  function escapeHtml(s){
+    return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+  const escapeAttr = s => escapeHtml(s).replace(/\n/g, ' ');
+
+  /* ================= Color system (tonal palettes from seeds) ================= */
+  function hexToRgb(hex){
+    hex = hex.replace('#', '');
+    return [0, 2, 4].map(i => parseInt(hex.slice(i, i + 2), 16) / 255);
+  }
+  const lin = c => c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+  const delin = c => c <= 0.0031308 ? 12.92 * c : 1.055 * Math.pow(c, 1 / 2.4) - 0.055;
+  function rgbToLab(rgb){
+    const r = lin(rgb[0]), g = lin(rgb[1]), b = lin(rgb[2]);
+    const x = (0.4124564 * r + 0.3575761 * g + 0.1804375 * b) / 0.95047;
+    const y = (0.2126729 * r + 0.7151522 * g + 0.0721750 * b);
+    const z = (0.0193339 * r + 0.1191920 * g + 0.9503041 * b) / 1.08883;
+    const f = t => t > 0.008856 ? Math.cbrt(t) : 7.787 * t + 16 / 116;
+    const fx = f(x), fy = f(y), fz = f(z);
+    return [116 * fy - 16, 500 * (fx - fy), 200 * (fy - fz)];
+  }
+  function labToLinearRgb(L, a, b){
+    const fy = (L + 16) / 116, fx = fy + a / 500, fz = fy - b / 200;
+    const fi = t => t * t * t > 0.008856 ? t * t * t : (t - 16 / 116) / 7.787;
+    const x = fi(fx) * 0.95047, y = fi(fy), z = fi(fz) * 1.08883;
+    return [
+      3.2404542 * x - 1.5371385 * y - 0.4985314 * z,
+      -0.9692660 * x + 1.8760108 * y + 0.0415560 * z,
+      0.0556434 * x - 0.2040259 * y + 1.0572252 * z
+    ];
+  }
+  function rgbToHex(rgb){
+    return '#' + rgb.map(v => Math.round(Math.max(0, Math.min(1, v)) * 255).toString(16).padStart(2, '0')).join('').toUpperCase();
+  }
+  function seedInfo(hex){
+    const lab = rgbToLab(hexToRgb(hex));
+    return { h: Math.atan2(lab[2], lab[1]) * 180 / Math.PI, c: Math.hypot(lab[1], lab[2]) };
+  }
+  function tone(info, T){
+    const shape = 0.35 + 0.65 * Math.pow(Math.sin(Math.PI * Math.max(0, Math.min(100, T)) / 100), 0.8);
+    let c = info.c * shape;
+    const h = info.h * Math.PI / 180;
+    for (let i = 0; i < 26; i++) {
+      const rgb = labToLinearRgb(T, c * Math.cos(h), c * Math.sin(h));
+      if (rgb.every(v => v >= -0.0005 && v <= 1.0005)) break;
+      c *= 0.92;
+    }
+    const rgb = labToLinearRgb(T, c * Math.cos(h), c * Math.sin(h));
+    return rgbToHex(rgb.map(v => Math.max(0, Math.min(1, v))).map(delin));
+  }
+  const THEMES = {
+    tomato:  { name: '番茄红', seeds: ['#B5472E', '#7D5A50', '#3E6B5C'], swatch: '#A43B24' },
+    celadon: { name: '青瓷',   seeds: ['#2F6F65', '#4F635E', '#7B5A32'], swatch: '#2A685F' },
+    indigo:  { name: '靛青',   seeds: ['#3F5C9C', '#59627A', '#7C5670'], swatch: '#415D9B' },
+    amber:   { name: '琥珀',   seeds: ['#9A6412', '#6E5E45', '#4C6A55'], swatch: '#855300' },
+    violet:  { name: '紫藤',   seeds: ['#6B52A3', '#635B73', '#7A5866'], swatch: '#69509F' }
+  };
+  function buildPalette(themeId, mode){
+    const th = THEMES[themeId];
+    const ps = seedInfo(th.seeds[0]), ss = seedInfo(th.seeds[1]), qs = seedInfo(th.seeds[2]), es = seedInfo('#BA1A1A');
+    const P = T => tone(ps, T), S = T => tone(ss, T), Q = T => tone(qs, T), E = T => tone(es, T);
+    const N = T => tone({ h: ps.h, c: 4.5 }, T);
+    const NV = T => tone({ h: ps.h, c: 7.5 }, T);
+    if (mode === 'light') {
+      return {
+        'primary': P(40), 'on-primary': P(100), 'primary-container': P(90), 'on-primary-container': P(10),
+        'secondary': S(40), 'on-secondary': S(100), 'secondary-container': S(90), 'on-secondary-container': S(10),
+        'tertiary': Q(40), 'on-tertiary': Q(100), 'tertiary-container': Q(90), 'on-tertiary-container': Q(10),
+        'error': E(40), 'on-error': E(100), 'error-container': E(90), 'on-error-container': E(10),
+        'surface': N(98), 'on-surface': N(10), 'surface-variant': NV(90), 'on-surface-variant': NV(30),
+        'outline': NV(50), 'outline-variant': NV(80),
+        'surface-container-lowest': N(100), 'surface-container-low': N(96), 'surface-container': N(94),
+        'surface-container-high': N(92), 'surface-container-highest': N(90),
+        'inverse-surface': N(20), 'inverse-on-surface': N(95), 'inverse-primary': P(80), 'scrim': '#000000'
+      };
+    }
+    return {
+      'primary': P(80), 'on-primary': P(20), 'primary-container': P(30), 'on-primary-container': P(90),
+      'secondary': S(80), 'on-secondary': S(20), 'secondary-container': S(30), 'on-secondary-container': S(90),
+      'tertiary': Q(80), 'on-tertiary': Q(20), 'tertiary-container': Q(30), 'on-tertiary-container': Q(90),
+      'error': E(80), 'on-error': E(20), 'error-container': E(30), 'on-error-container': E(90),
+      'surface': N(6), 'on-surface': N(90), 'surface-variant': NV(30), 'on-surface-variant': NV(80),
+      'outline': NV(60), 'outline-variant': NV(30),
+      'surface-container-lowest': N(4), 'surface-container-low': N(10), 'surface-container': N(12),
+      'surface-container-high': N(17), 'surface-container-highest': N(22),
+      'inverse-surface': N(90), 'inverse-on-surface': N(20), 'inverse-primary': P(40), 'scrim': '#000000'
+    };
+  }
+  const TOKEN_TILES = [
+    { bg: 'primary', fg: 'on-primary', label: '主色 / 主色文字', name: 'primary / onPrimary' },
+    { bg: 'primary-container', fg: 'on-primary-container', label: '主色容器', name: 'primaryContainer / onPrimaryContainer' },
+    { bg: 'secondary-container', fg: 'on-secondary-container', label: '次色容器 · 选中态', name: 'secondaryContainer / onSecondaryContainer' },
+    { bg: 'tertiary-container', fg: 'on-tertiary-container', label: '第三色容器', name: 'tertiaryContainer / onTertiaryContainer' },
+    { bg: 'surface', fg: 'on-surface', label: '页面底 / 主文字', name: 'surface / onSurface' },
+    { bg: 'surface-container-low', fg: 'on-surface', label: '列表与图表容器', name: 'surfaceContainerLow' },
+    { bg: 'surface-container-high', fg: 'on-surface', label: '对话框容器', name: 'surfaceContainerHigh' },
+    { bg: 'surface-container-highest', fg: 'on-surface-variant', label: '轨道 / 次级文字', name: 'surfaceContainerHighest / onSurfaceVariant' },
+    { bg: 'outline-variant', fg: 'on-surface', label: '描边与分隔线', name: 'outlineVariant / onSurface' },
+    { bg: 'inverse-surface', fg: 'inverse-on-surface', label: '反色 · Snackbar', name: 'inverseSurface / inverseOnSurface' },
+    { bg: 'error-container', fg: 'on-error-container', label: '错误容器', name: 'errorContainer / onErrorContainer' },
+    { bg: 'tertiary', fg: 'on-tertiary', label: '第三色 · 辅助强调', name: 'tertiary / onTertiary' }
+  ];
+  let currentTheme = 'tomato';
+  let currentMode = 'light';
+  function renderTokenGrid(pal){
+    const grid = $('#tokenGrid');
+    if (!grid) return;
+    grid.innerHTML = TOKEN_TILES.map(t =>
+      `<div class="token-tile" style="background:${pal[t.bg]};color:${pal[t.fg]}"><div><div class="token-role">${t.label}</div><div class="token-name">${t.name}</div></div><div class="token-hex">${pal[t.bg]}</div></div>`
+    ).join('');
+  }
+  function applyPhoneTheme(){
+    const pal = buildPalette(currentTheme, currentMode);
+    Object.keys(pal).forEach(k => phone.style.setProperty('--' + k, pal[k]));
+    phone.dataset.mode = currentMode;
+    phone.style.colorScheme = currentMode;
+    renderTokenGrid(pal);
+  }
+  function setDocMode(mode){
+    currentMode = mode;
+    docEl.setAttribute('data-doc-theme', mode);
+    const isDark = mode === 'dark';
+    const btn = $('#docThemeToggle');
+    btn.setAttribute('aria-pressed', String(isDark));
+    btn.setAttribute('aria-label', isDark ? '切换文档与原型为浅色预览' : '切换文档与原型为深色预览');
+    $('#docThemeIcon').setAttribute('href', isDark ? '#i-sun' : '#i-moon');
+    $('#docThemeText').textContent = isDark ? '浅色预览' : '深色预览';
+    applyPhoneTheme();
+  }
+
+  /* ================= Dates ================= */
+  const MS_DAY = 86400000;
+  function startOfDay(d){ return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+  function addDays(d, n){ return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); }
+  function dateKey(d){
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  function parseDateKey(k){
+    const parts = k.split('-').map(Number);
+    return new Date(parts[0], parts[1] - 1, parts[2]);
+  }
+  function dayDiff(target, from){
+    const a = startOfDay(target), b = startOfDay(from || new Date());
+    return Math.round((a - b) / MS_DAY);
+  }
+  const WEEKDAYS = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
+  const weekday = d => WEEKDAYS[d.getDay()];
+  const formatDateCN = d => `${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日`;
+  const formatDateDot = d => `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
+  const formatMD = d => `${d.getMonth() + 1}/${d.getDate()}`;
+
+  /* ================= State ================= */
+  const BASE_HISTORY_MIN = 6020; // 100h 20m of demo history before the 30-day window
+  const SAMPLE_PATTERN = [0, 45, 90, 120, 25, 0, 75, 110, 60, 0, 85, 130, 40, 0, 95, 70, 0, 55, 115, 80, 0, 65, 100, 30, 0, 125, 90, 50, 0, 45];
+  const initialToday = startOfDay(new Date());
+  const daysData = SAMPLE_PATTERN.map((min, i) => ({ date: addDays(initialToday, i - 29), minutes: min }));
+  let idSeq = 1;
+  const uid = () => 'evt-' + (idSeq++);
+  const state = {
+    page: 'focus',
+    mode: 'countdown',
+    settings: { soundCountdown: true, soundPomodoro: true, sound: 'crisp', customName: '', theme: 'tomato', offsetMin: 0 },
+    countdown: { minutes: 25, remainingMs: 25 * 60000, status: 'idle' },
+    pomodoro: { focus: 25, short: 5, long: 15, interval: 4, phase: 'focus', remainingMs: 25 * 60000, status: 'idle', doneInCycle: 0 },
+    stopwatch: { elapsedMs: 0, status: 'idle' },
+    selectedDayKey: dateKey(initialToday),
+    events: [
+      { id: uid(), title: '项目上线', date: addDays(initialToday, 5), note: '记得提前准备发布说明' },
+      { id: uid(), title: '元旦假期', date: addDays(initialToday, 12), note: '订好车票和住宿' },
+      { id: uid(), title: '旅行出发', date: addDays(initialToday, 34), note: '' },
+      { id: uid(), title: '入职纪念日', date: addDays(initialToday, -49), note: '已经一起走过一年' }
+    ]
+  };
+  const tickAnchor = { endAt: 0, startAt: 0 };
+
+  function activeStatus(status){ return status === 'running' || status === 'paused'; }
+  function focusState(){ return state[state.mode]; }
+  function isActive(){ return activeStatus(focusState().status); }
+  function pomoPhaseMinutes(phase){
+    const p = state.pomodoro;
+    return phase === 'focus' ? p.focus : phase === 'short' ? p.short : p.long;
+  }
+  function totalRecordedMinutes(){
+    return BASE_HISTORY_MIN + daysData.reduce((sum, d) => sum + d.minutes, 0);
+  }
+  function totalFocusMinutes(){
+    return Math.max(0, totalRecordedMinutes() + state.settings.offsetMin);
+  }
+  function fmtDuration(totalMin){
+    const m = Math.max(0, Math.round(totalMin));
+    const h = Math.floor(m / 60), r = m % 60;
+    if (h <= 0) return r + ' 分钟';
+    return r > 0 ? `${h} 小时 ${r} 分` : `${h} 小时`;
+  }
+  function fmtClock(totalSec){
+    totalSec = Math.max(0, Math.floor(totalSec));
+    const h = Math.floor(totalSec / 3600), m = Math.floor((totalSec % 3600) / 60), s = totalSec % 60;
+    return h > 0 ? `${h}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}` : `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+  }
+
+  /* ================= Snackbar & overlays ================= */
+  let snackTimer = null;
+  function showSnackbar(msg){
+    const host = $('#snackbarHost');
+    host.innerHTML = `<div class="snackbar" role="status">${escapeHtml(msg)}</div>`;
+    const el = host.firstElementChild;
+    requestAnimationFrame(() => el.classList.add('is-show'));
+    clearTimeout(snackTimer);
+    snackTimer = setTimeout(() => {
+      el.classList.remove('is-show');
+      setTimeout(() => { if (host.firstElementChild === el) host.innerHTML = ''; }, 230);
+    }, 2600);
+  }
+
+  let lastFocused = null;
+  let pendingOverlay = null;
+  function overlayOpen(){ return overlayRoot.innerHTML.trim() !== ''; }
+  function closeOverlay(){
+    if (!overlayOpen()) return;
+    overlayRoot.innerHTML = '';
+    const target = lastFocused;
+    lastFocused = null;
+    if (target && document.contains(target) && typeof target.focus === 'function') {
+      try { target.focus({ preventScroll: true }); } catch (e) {}
+    }
+    if (pendingOverlay) {
+      const fn = pendingOverlay;
+      pendingOverlay = null;
+      setTimeout(fn, 200);
+    }
+  }
+  function queueOrShow(fn){
+    if (overlayOpen()) pendingOverlay = fn;
+    else fn();
+  }
+  function openOverlay(html, onMount){
+    lastFocused = document.activeElement;
+    overlayRoot.innerHTML = html;
+    if (typeof onMount === 'function') onMount(overlayRoot);
+    const focusTarget = overlayRoot.querySelector('[data-autofocus]') || overlayRoot.querySelector('input:not([disabled]), button:not([disabled])');
+    if (focusTarget) {
+      try { focusTarget.focus({ preventScroll: true }); } catch (e) {}
+    }
+  }
+  function openSheet(innerHtml, onMount){
+    openOverlay(
+      `<div class="scrim" data-scrim="1"></div><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="overlayTitle"><div class="sheet-handle" aria-hidden="true"></div>${innerHtml}</div>`,
+      function(root){
+        const scrim = root.querySelector('[data-scrim]');
+        if (scrim) scrim.addEventListener('click', closeOverlay);
+        if (typeof onMount === 'function') onMount(root);
+      }
+    );
+  }
+  function openDialog(opts){
+    const actions = opts.actions || [];
+    const actionsHtml = actions.map((a, i) =>
+      `<button class="btn ${a.kind === 'primary' ? 'btn-primary' : a.kind === 'danger' ? 'btn-danger' : 'btn-text'}" type="button" data-action-index="${i}">${a.label}</button>`
+    ).join('');
+    const bodyHtml = (opts.body ? `<p class="dialog-body">${opts.body}</p>` : '') + (opts.bodyHtml || '');
+    openOverlay(
+      `<div class="dialog-wrap"><div class="scrim" data-scrim="1"></div><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="overlayTitle"><h3 id="overlayTitle">${opts.title}</h3>${bodyHtml}<div class="dialog-actions">${actionsHtml}</div></div></div>`,
+      function(root){
+        const scrim = root.querySelector('[data-scrim]');
+        if (scrim) scrim.addEventListener('click', closeOverlay);
+        root.querySelectorAll('[data-action-index]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const a = actions[Number(btn.dataset.actionIndex)];
+            if (a && typeof a.onClick === 'function') a.onClick();
+          });
+        });
+        if (typeof opts.onMount === 'function') opts.onMount(root);
+      }
+    );
+  }
+  document.addEventListener('keydown', function(e){
+    if (!overlayOpen()) return;
+    if (e.key === 'Escape') { e.preventDefault(); closeOverlay(); return; }
+    if (e.key === 'Tab') {
+      const focusables = $$('button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])', overlayRoot).filter(el => el.offsetParent !== null);
+      if (!focusables.length) { e.preventDefault(); return; }
+      const first = focusables[0], last = focusables[focusables.length - 1];
+      if (e.shiftKey && (document.activeElement === first || !overlayRoot.contains(document.activeElement))) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && (document.activeElement === last || !overlayRoot.contains(document.activeElement))) { e.preventDefault(); first.focus(); }
+    }
+  });
+
+  /* ================= Audio ================= */
+  let audioCtx = null;
+  let customAudioEl = null;
+  let customAudioUrl = '';
+  const SOUND_OPTIONS = [
+    { id: 'crisp', title: '清脆铃', sub: '明亮、短促的双响铃' },
+    { id: 'wood', title: '木质敲击', sub: '三下柔和的木头敲击' },
+    { id: 'chime', title: '柔和钟声', sub: '缓慢展开的和弦钟声' },
+    { id: 'custom', title: '本机音频', sub: '从本机选择一个音频文件' }
+  ];
+  function ensureAudio(){
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    if (!audioCtx) audioCtx = new AC();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    return audioCtx;
+  }
+  function beep(freq, start, dur, type, peak){
+    const ctx = ensureAudio();
+    if (!ctx) return;
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = type || 'sine';
+    o.frequency.setValueAtTime(freq, start);
+    g.gain.setValueAtTime(0.0001, start);
+    g.gain.exponentialRampToValueAtTime(peak || 0.1, start + 0.015);
+    g.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+    o.connect(g).connect(ctx.destination);
+    o.start(start);
+    o.stop(start + dur + 0.03);
+  }
+  function playBuiltIn(kind){
+    const ctx = ensureAudio();
+    if (!ctx) return;
+    const t = ctx.currentTime + 0.02;
+    if (kind === 'crisp') {
+      [0, 0.55].forEach((delay, idx) => {
+        const v = idx ? 0.7 : 1;
+        beep(880, t + delay, 0.9, 'sine', 0.11 * v);
+        beep(1318.5, t + delay + 0.01, 0.75, 'sine', 0.07 * v);
+        beep(1760, t + delay + 0.02, 0.5, 'sine', 0.035 * v);
+      });
+    } else if (kind === 'wood') {
+      [0, 0.17, 0.34].forEach((delay, idx) => {
+        const v = idx === 2 ? 0.7 : 1;
+        const o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = 'triangle';
+        o.frequency.setValueAtTime(620, t + delay);
+        o.frequency.exponentialRampToValueAtTime(360, t + delay + 0.07);
+        g.gain.setValueAtTime(0.0001, t + delay);
+        g.gain.exponentialRampToValueAtTime(0.16 * v, t + delay + 0.006);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + delay + 0.12);
+        o.connect(g).connect(ctx.destination);
+        o.start(t + delay);
+        o.stop(t + delay + 0.16);
+      });
+    } else {
+      [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+        const st = t + i * 0.16;
+        const o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = 'sine';
+        o.frequency.setValueAtTime(f, st);
+        g.gain.setValueAtTime(0.0001, st);
+        g.gain.exponentialRampToValueAtTime(0.085, st + 0.06);
+        g.gain.exponentialRampToValueAtTime(0.0001, st + 1.4);
+        o.connect(g).connect(ctx.destination);
+        o.start(st);
+        o.stop(st + 1.45);
+      });
+    }
+  }
+  function stopCustomAudio(){
+    if (customAudioEl) {
+      try { customAudioEl.pause(); customAudioEl.currentTime = 0; } catch (e) {}
+    }
+  }
+  function playCustomAudio(){
+    if (!customAudioUrl) { showSnackbar('还没有选择本机音频'); return; }
+    stopCustomAudio();
+    if (!customAudioEl) customAudioEl = new Audio(customAudioUrl);
+    try { customAudioEl.currentTime = 0; } catch (e) {}
+    const p = customAudioEl.play();
+    if (p && typeof p.catch === 'function') p.catch(() => showSnackbar('无法播放所选音频，请重新选择'));
+  }
+  function playReminder(){
+    stopCustomAudio();
+    const s = state.settings;
+    if (s.sound === 'custom' && customAudioUrl) playCustomAudio();
+    else playBuiltIn(s.sound === 'custom' ? 'crisp' : s.sound);
+  }
+  function soundDisplayName(){
+    const s = state.settings;
+    if (s.sound === 'custom') return s.customName ? '本机音频 · ' + s.customName : '本机音频（未选择）';
+    const found = SOUND_OPTIONS.find(o => o.id === s.sound);
+    return found ? found.title : '清脆铃';
+  }
+
+  /* ================= Focus timer ================= */
+  function renderFocus(){
+    const mode = state.mode;
+    const active = isActive();
+    $$('.seg-btn', $('#modeGroup')).forEach(btn => {
+      const on = btn.dataset.mode === mode;
+      btn.classList.toggle('is-selected', on);
+      btn.setAttribute('aria-checked', on ? 'true' : 'false');
+      btn.disabled = active && !on;
+    });
+
+    let displaySec = 0, progress = 0, statusText = '', helper = '', primaryLabel = '开始', primaryIcon = '#i-play', secondaryLabel = '', secondaryHidden = false, dots = false;
+
+    if (mode === 'countdown') {
+      const st = state.countdown;
+      displaySec = st.status === 'completed' ? 0 : (st.status === 'idle' ? st.minutes * 60 : Math.ceil(st.remainingMs / 1000));
+      progress = st.status === 'idle' ? 1 : Math.max(0, Math.min(1, st.remainingMs / (st.minutes * 60000)));
+      statusText = { idle: '准备开始', running: '专注中', paused: '已暂停', completed: '已完成' }[st.status];
+      const soundTxt = state.settings.soundCountdown ? `结束后播放：${soundDisplayName()}` : '提醒音已关闭';
+      helper = st.status === 'completed' ? '本次专注已计入统计' : soundTxt;
+      if (st.status === 'idle') { primaryLabel = '开始'; primaryIcon = '#i-play'; }
+      else if (st.status === 'running') { primaryLabel = '暂停'; primaryIcon = '#i-pause'; }
+      else if (st.status === 'paused') { primaryLabel = '继续'; primaryIcon = '#i-play'; }
+      else { primaryLabel = '再来一次'; primaryIcon = '#i-play'; }
+      secondaryLabel = (st.status === 'idle' || st.status === 'completed') ? '调整时长' : '结束';
+    } else if (mode === 'pomodoro') {
+      const st = state.pomodoro;
+      const totalMs = pomoPhaseMinutes() * 60000;
+      displaySec = st.status === 'idle' ? pomoPhaseMinutes() * 60 : Math.ceil(st.remainingMs / 1000);
+      progress = st.status === 'idle' ? 1 : Math.max(0, Math.min(1, st.remainingMs / totalMs));
+      const phaseName = st.phase === 'focus' ? '专注' : st.phase === 'short' ? '短休息' : '长休息';
+      const soundTxt = state.settings.soundPomodoro ? `阶段结束播放：${soundDisplayName()}` : '提醒音已关闭';
+      dots = true;
+      if (st.phase === 'focus') {
+        const idx = Math.min(st.doneInCycle + 1, st.interval);
+        statusText = st.status === 'idle' ? `专注 · 第 ${idx} / ${st.interval} 个番茄` : st.status === 'running' ? `专注中 · 第 ${idx} / ${st.interval} 个番茄` : '已暂停';
+        primaryLabel = st.status === 'idle' ? '开始专注' : st.status === 'running' ? '暂停' : '继续';
+        primaryIcon = st.status === 'running' ? '#i-pause' : '#i-play';
+        secondaryLabel = st.status === 'idle' ? '调整时长' : '结束';
+        helper = st.status === 'idle' ? `每 ${st.interval} 个番茄长休 · ${soundTxt}` : soundTxt;
+      } else {
+        statusText = st.status === 'idle' ? `${phaseName} · ${pomoPhaseMinutes()} 分钟` : st.status === 'running' ? `${phaseName}中` : '已暂停';
+        primaryLabel = st.status === 'idle' ? `开始${phaseName}` : st.status === 'running' ? '暂停' : '继续';
+        primaryIcon = st.status === 'running' ? '#i-pause' : '#i-play';
+        secondaryLabel = '跳过休息';
+        helper = soundTxt;
+      }
+    } else {
+      const st = state.stopwatch;
+      displaySec = Math.floor(st.elapsedMs / 1000);
+      progress = (displaySec % 60) / 60;
+      statusText = st.status === 'idle' ? '自由计时 · 不限时' : st.status === 'running' ? '计时中' : '已暂停';
+      helper = '从 00:00 开始，满 1 分钟可结束并计入统计';
+      primaryLabel = st.status === 'idle' ? '开始计时' : st.status === 'running' ? '暂停' : '继续';
+      primaryIcon = st.status === 'running' ? '#i-pause' : '#i-play';
+      secondaryLabel = '结束并记录';
+      secondaryHidden = st.status === 'idle';
+    }
+
+    const timeText = fmtClock(displaySec);
+    const timeEl = $('#timeDisplay');
+    timeEl.textContent = timeText;
+    timeEl.classList.toggle('is-long', timeText.length > 5);
+    const C = 552.92;
+    $('#ringProgress').style.strokeDashoffset = String(C * (1 - Math.max(0, Math.min(1, progress))));
+    $('#timerStatus').textContent = statusText;
+    $('#timerHelper').textContent = helper;
+    $('#primaryTimerLabel').textContent = primaryLabel;
+    $('#primaryTimerIcon').setAttribute('href', primaryIcon);
+    const secBtn = $('#secondaryTimerBtn');
+    secBtn.textContent = secondaryLabel;
+    secBtn.classList.toggle('is-hidden', secondaryHidden);
+    secBtn.disabled = secondaryHidden;
+    secBtn.setAttribute('aria-hidden', secondaryHidden ? 'true' : 'false');
+
+    const cycle = $('#cycleDots');
+    cycle.hidden = !dots;
+    if (dots) {
+      const st = state.pomodoro;
+      let html = '';
+      for (let i = 0; i < st.interval; i++) {
+        let cls = 'cycle-dot';
+        if (i < st.doneInCycle) cls += ' is-done';
+        else if (i === st.doneInCycle && st.phase === 'focus') cls += ' is-current';
+        html += `<span class="${cls}"></span>`;
+      }
+      cycle.innerHTML = html;
+    } else {
+      cycle.innerHTML = '';
+    }
+  }
+
+  function setMode(mode){
+    if (mode === state.mode) return;
+    if (isActive()) return;
+    state.mode = mode;
+    renderFocus();
+  }
+  function startOrTogglePrimary(){
+    const st = focusState();
+    if (st.status === 'running') { pauseCurrent(); return; }
+    if (st.status === 'paused') { resumeCurrent(); return; }
+    ensureAudio();
+    if (state.mode === 'countdown') {
+      if (st.status === 'completed' || st.remainingMs <= 0) st.remainingMs = st.minutes * 60000;
+      st.status = 'running';
+      tickAnchor.endAt = Date.now() + st.remainingMs;
+    } else if (state.mode === 'pomodoro') {
+      if (st.remainingMs <= 0) st.remainingMs = pomoPhaseMinutes() * 60000;
+      st.status = 'running';
+      tickAnchor.endAt = Date.now() + st.remainingMs;
+    } else {
+      st.status = 'running';
+      tickAnchor.startAt = Date.now() - st.elapsedMs;
+    }
+    renderFocus();
+  }
+  function pauseCurrent(){
+    const st = focusState();
+    if (st.status !== 'running') return;
+    if (state.mode === 'stopwatch') st.elapsedMs = Math.max(0, Date.now() - tickAnchor.startAt);
+    else st.remainingMs = Math.max(0, tickAnchor.endAt - Date.now());
+    st.status = 'paused';
+    renderFocus();
+  }
+  function resumeCurrent(){
+    const st = focusState();
+    if (st.status !== 'paused') return;
+    ensureAudio();
+    if (state.mode === 'stopwatch') tickAnchor.startAt = Date.now() - st.elapsedMs;
+    else tickAnchor.endAt = Date.now() + st.remainingMs;
+    st.status = 'running';
+    renderFocus();
+  }
+  function startCountdownAgain(){
+    const st = state.countdown;
+    ensureAudio();
+    st.remainingMs = st.minutes * 60000;
+    st.status = 'running';
+    tickAnchor.endAt = Date.now() + st.remainingMs;
+    renderFocus();
+  }
+  function startPomodoroPhase(){
+    const st = state.pomodoro;
+    if (st.status !== 'idle') return;
+    ensureAudio();
+    if (st.remainingMs <= 0) st.remainingMs = pomoPhaseMinutes() * 60000;
+    st.status = 'running';
+    tickAnchor.endAt = Date.now() + st.remainingMs;
+    renderFocus();
+  }
+  function tick(){
+    const st = focusState();
+    if (st.status !== 'running') return;
+    const now = Date.now();
+    if (state.mode === 'stopwatch') {
+      st.elapsedMs = Math.max(0, now - tickAnchor.startAt);
+      renderFocus();
+      return;
+    }
+    st.remainingMs = Math.max(0, tickAnchor.endAt - now);
+    if (st.remainingMs <= 0) completeCurrent();
+    else renderFocus();
+  }
+  function completeCurrent(){
+    if (state.mode === 'countdown') {
+      const st = state.countdown;
+      st.remainingMs = 0;
+      st.status = 'completed';
+      recordFocusMinutes(st.minutes);
+      if (state.settings.soundCountdown) playReminder();
+      renderFocus();
+      const mins = st.minutes;
+      queueOrShow(() => openDialog({
+        title: '倒计时结束',
+        body: `你已完成 ${mins} 分钟专注，本次时长已计入统计。`,
+        actions: [
+          { label: '好的', kind: 'text', onClick: closeOverlay },
+          { label: '再来一次', kind: 'primary', onClick: () => { closeOverlay(); startCountdownAgain(); } }
+        ]
+      }));
+      return;
+    }
+    if (state.mode === 'pomodoro') {
+      const st = state.pomodoro;
+      if (st.phase === 'focus') {
+        st.doneInCycle += 1;
+        recordFocusMinutes(st.focus);
+        const isLong = st.doneInCycle >= st.interval;
+        const nextPhase = isLong ? 'long' : 'short';
+        const nextMin = isLong ? st.long : st.short;
+        st.phase = nextPhase;
+        st.status = 'idle';
+        st.remainingMs = nextMin * 60000;
+        if (state.settings.soundPomodoro) playReminder();
+        renderFocus();
+        const done = st.doneInCycle;
+        queueOrShow(() => openDialog({
+          title: '专注完成',
+          body: `已完成第 ${done} 个番茄。接下来是${isLong ? '长休息' : '短休息'} ${nextMin} 分钟。`,
+          actions: [
+            { label: '稍后', kind: 'text', onClick: closeOverlay },
+            { label: '开始休息', kind: 'primary', onClick: () => { closeOverlay(); startPomodoroPhase(); } }
+          ]
+        }));
+      } else {
+        const wasLong = st.phase === 'long';
+        if (wasLong) st.doneInCycle = 0;
+        st.phase = 'focus';
+        st.status = 'idle';
+        st.remainingMs = st.focus * 60000;
+        if (state.settings.soundPomodoro) playReminder();
+        renderFocus();
+        queueOrShow(() => openDialog({
+          title: '休息结束',
+          body: '准备好开始下一个番茄了吗？',
+          actions: [
+            { label: '稍后', kind: 'text', onClick: closeOverlay },
+            { label: '开始专注', kind: 'primary', onClick: () => { closeOverlay(); startPomodoroPhase(); } }
+          ]
+        }));
+      }
+    }
+  }
+  function secondaryTimerAction(){
+    const st = focusState();
+    if (state.mode === 'countdown') {
+      if (st.status === 'idle' || st.status === 'completed') { openCountdownSheet(); return; }
+      if (st.status === 'running') st.remainingMs = Math.max(0, tickAnchor.endAt - Date.now());
+      const elapsedMs = Math.max(0, st.minutes * 60000 - st.remainingMs);
+      const mins = Math.round(elapsedMs / 60000);
+      st.status = 'idle';
+      st.remainingMs = st.minutes * 60000;
+      if (elapsedMs >= 60000) { recordFocusMinutes(mins); showSnackbar(`已结束并记录 ${mins} 分钟`); }
+      else showSnackbar('不足 1 分钟，本次不计入统计');
+      renderFocus();
+      return;
+    }
+    if (state.mode === 'pomodoro') {
+      if (st.phase === 'focus') {
+        if (st.status === 'idle') { openPomodoroSheet(); return; }
+        if (st.status === 'running') st.remainingMs = Math.max(0, tickAnchor.endAt - Date.now());
+        const elapsedMs = Math.max(0, st.focus * 60000 - st.remainingMs);
+        const mins = Math.round(elapsedMs / 60000);
+        st.status = 'idle';
+        st.phase = 'focus';
+        st.remainingMs = st.focus * 60000;
+        if (elapsedMs >= 60000) { recordFocusMinutes(mins); showSnackbar(`已结束并记录 ${mins} 分钟`); }
+        else showSnackbar('不足 1 分钟，本次不计入统计');
+        renderFocus();
+      } else {
+        const wasLong = st.phase === 'long';
+        if (wasLong) st.doneInCycle = 0;
+        st.phase = 'focus';
+        st.status = 'idle';
+        st.remainingMs = st.focus * 60000;
+        renderFocus();
+        showSnackbar('已跳过休息');
+      }
+      return;
+    }
+    if (state.mode === 'stopwatch') {
+      if (st.status === 'idle') return;
+      if (st.status === 'running') st.elapsedMs = Math.max(0, Date.now() - tickAnchor.startAt);
+      const elapsedMs = st.elapsedMs;
+      const mins = Math.round(elapsedMs / 60000);
+      st.status = 'idle';
+      st.elapsedMs = 0;
+      if (elapsedMs >= 60000) { recordFocusMinutes(mins); showSnackbar(`已结束并记录 ${mins} 分钟`); }
+      else showSnackbar('不足 1 分钟，本次不计入统计');
+      renderFocus();
+    }
+  }
+  function recordFocusMinutes(min){
+    if (!(min > 0)) return;
+    const nowDay = startOfDay(new Date());
+    let lastDay = daysData[daysData.length - 1].date;
+    const diff = dayDiff(nowDay, lastDay);
+    for (let i = 0; i < diff; i++) {
+      daysData.shift();
+      const prev = daysData[daysData.length - 1].date;
+      daysData.push({ date: addDays(prev, 1), minutes: 0 });
+    }
+    const entry = daysData[daysData.length - 1];
+    entry.minutes += Math.round(min);
+    state.selectedDayKey = dateKey(entry.date);
+    renderStats();
+  }
+
+  /* ================= Time sheets ================= */
+  let sheetDraft = null;
+  function openCountdownSheet(){
+    const st = state.countdown;
+    sheetDraft = { hours: Math.floor(st.minutes / 60), minutes: st.minutes % 60 };
+    openSheet(`
+      <h3 id="overlayTitle">倒计时时长</h3>
+      <p class="sheet-sub">设定 1 分钟到 23 小时 59 分之间的任意时长。</p>
+      <div class="chips" role="group" aria-label="快捷预设">
+        ${[5, 15, 25, 45, 60].map(p => `<button class="chip" type="button" data-preset="${p}">${p} 分钟</button>`).join('')}
+      </div>
+      <div class="stepper-row">
+        <div><div class="stepper-label" id="cdHourLabel">小时</div><div class="stepper-hint">0 – 23</div></div>
+        <div class="stepper" role="group" aria-labelledby="cdHourLabel">
+          <button class="stepper-btn" type="button" data-step="hours" data-delta="-1" aria-label="小时减 1"><svg class="icon" aria-hidden="true"><use href="#i-minus"/></svg></button>
+          <span class="stepper-val" id="cdHourVal" aria-live="polite">0</span>
+          <button class="stepper-btn" type="button" data-step="hours" data-delta="1" aria-label="小时加 1"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button>
+        </div>
+      </div>
+      <div class="stepper-row">
+        <div><div class="stepper-label" id="cdMinLabel">分钟</div><div class="stepper-hint">0 – 59</div></div>
+        <div class="stepper" role="group" aria-labelledby="cdMinLabel">
+          <button class="stepper-btn" type="button" data-step="minutes" data-delta="-1" aria-label="分钟减 1"><svg class="icon" aria-hidden="true"><use href="#i-minus"/></svg></button>
+          <span class="stepper-val" id="cdMinVal" aria-live="polite">0</span>
+          <button class="stepper-btn" type="button" data-step="minutes" data-delta="1" aria-label="分钟加 1"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button>
+        </div>
+      </div>
+      <div class="field-error" id="cdError" role="alert" hidden><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><span>时长至少 1 分钟</span></div>
+      <div class="sheet-actions">
+        <button class="btn btn-text" type="button" id="cdCancel">取消</button>
+        <button class="btn btn-primary" type="button" id="cdSave">保存</button>
+      </div>
+    `, function(root){
+      function update(){
+        $('#cdHourVal', root).textContent = String(sheetDraft.hours);
+        $('#cdMinVal', root).textContent = String(sheetDraft.minutes);
+        const total = sheetDraft.hours * 60 + sheetDraft.minutes;
+        const zero = total < 1;
+        $('#cdError', root).hidden = !zero;
+        $('#cdSave', root).disabled = zero;
+        $$('[data-step]', root).forEach(b => {
+          const target = b.dataset.step, delta = Number(b.dataset.delta);
+          const val = sheetDraft[target] + delta;
+          b.disabled = target === 'hours' ? (val < 0 || val > 23) : (val < 0 || val > 59);
+        });
+        $$('.chip', root).forEach(c => c.classList.toggle('is-selected', Number(c.dataset.preset) === total));
+      }
+      root.querySelectorAll('[data-step]').forEach(btn => btn.addEventListener('click', () => {
+        const target = btn.dataset.step, delta = Number(btn.dataset.delta);
+        if (target === 'hours') sheetDraft.hours = Math.max(0, Math.min(23, sheetDraft.hours + delta));
+        else sheetDraft.minutes = Math.max(0, Math.min(59, sheetDraft.minutes + delta));
+        update();
+      }));
+      root.querySelectorAll('[data-preset]').forEach(chip => chip.addEventListener('click', () => {
+        const p = Number(chip.dataset.preset);
+        sheetDraft.hours = Math.floor(p / 60);
+        sheetDraft.minutes = p % 60;
+        update();
+      }));
+      $('#cdCancel', root).addEventListener('click', closeOverlay);
+      $('#cdSave', root).addEventListener('click', () => {
+        const total = sheetDraft.hours * 60 + sheetDraft.minutes;
+        if (total < 1) return;
+        st.minutes = total;
+        st.remainingMs = total * 60000;
+        st.status = 'idle';
+        closeOverlay();
+        renderFocus();
+        showSnackbar(`倒计时时长已设为 ${fmtDuration(total)}`);
+      });
+      update();
+    });
+  }
+  function openPomodoroSheet(){
+    const p = state.pomodoro;
+    sheetDraft = { focus: p.focus, short: p.short, long: p.long, interval: p.interval };
+    const rows = [
+      { key: 'focus', label: '专注时长', hint: '1 – 120 分钟', min: 1, max: 120 },
+      { key: 'short', label: '短休息', hint: '1 – 60 分钟', min: 1, max: 60 },
+      { key: 'long', label: '长休息', hint: '1 – 120 分钟', min: 1, max: 120 },
+      { key: 'interval', label: '长休息间隔', hint: '每 2 – 8 个番茄', min: 2, max: 8 }
+    ];
+    openSheet(`
+      <h3 id="overlayTitle">番茄钟设置</h3>
+      <p class="sheet-sub">四项都可以自定义；保存后从专注阶段重新开始。调整只在空闲时可用。</p>
+      ${rows.map(r => `<div class="stepper-row">
+        <div><div class="stepper-label" id="pm-${r.key}-label">${r.label}</div><div class="stepper-hint">${r.hint}</div></div>
+        <div class="stepper" role="group" aria-labelledby="pm-${r.key}-label">
+          <button class="stepper-btn" type="button" data-pm="${r.key}" data-delta="-1" aria-label="${r.label}减 1"><svg class="icon" aria-hidden="true"><use href="#i-minus"/></svg></button>
+          <span class="stepper-val" data-pm-val="${r.key}" aria-live="polite">${sheetDraft[r.key]}</span>
+          <button class="stepper-btn" type="button" data-pm="${r.key}" data-delta="1" aria-label="${r.label}加 1"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button>
+        </div>
+      </div>`).join('')}
+      <div class="sheet-actions">
+        <button class="btn btn-text" type="button" id="pmCancel">取消</button>
+        <button class="btn btn-primary" type="button" id="pmSave">保存</button>
+      </div>
+    `, function(root){
+      function update(){
+        rows.forEach(r => { $(`[data-pm-val="${r.key}"]`, root).textContent = String(sheetDraft[r.key]); });
+        $$('[data-pm]', root).forEach(b => {
+          const r = rows.find(x => x.key === b.dataset.pm);
+          const v = sheetDraft[r.key] + Number(b.dataset.delta);
+          b.disabled = v < r.min || v > r.max;
+        });
+      }
+      root.querySelectorAll('[data-pm]').forEach(btn => btn.addEventListener('click', () => {
+        const key = btn.dataset.pm;
+        const r = rows.find(x => x.key === key);
+        const v = sheetDraft[key] + Number(btn.dataset.delta);
+        if (v < r.min || v > r.max) return;
+        sheetDraft[key] = v;
+        update();
+      }));
+      $('#pmCancel', root).addEventListener('click', closeOverlay);
+      $('#pmSave', root).addEventListener('click', () => {
+        p.focus = sheetDraft.focus;
+        p.short = sheetDraft.short;
+        p.long = sheetDraft.long;
+        p.interval = sheetDraft.interval;
+        p.phase = 'focus';
+        p.status = 'idle';
+        p.remainingMs = p.focus * 60000;
+        if (p.doneInCycle >= p.interval) p.doneInCycle = 0;
+        closeOverlay();
+        renderFocus();
+        showSnackbar('番茄钟设置已保存');
+      });
+      update();
+    });
+  }
+
+  /* ================= Days ================= */
+  function renderDays(){
+    const sorted = state.events.slice().sort((a, b) => {
+      const da = dayDiff(a.date), db = dayDiff(b.date);
+      const ap = da < 0, bp = db < 0;
+      if (ap !== bp) return ap ? 1 : -1;
+      if (!ap) return da - db;
+      return db - da;
+    });
+    const upcoming = sorted.filter(e => dayDiff(e.date) >= 0);
+    const past = sorted.filter(e => dayDiff(e.date) < 0);
+    const list = $('#daysList'), empty = $('#daysEmpty'), summary = $('#daysSummary');
+    if (!sorted.length) {
+      list.innerHTML = '';
+      list.hidden = true;
+      summary.hidden = true;
+      summary.textContent = '';
+      empty.hidden = false;
+      return;
+    }
+    empty.hidden = true;
+    list.hidden = false;
+    summary.hidden = false;
+    summary.textContent = `${upcoming.length} 个即将到来 · ${past.length} 个已过去`;
+    list.innerHTML = sorted.map(e => {
+      const diff = dayDiff(e.date);
+      const d = e.date;
+      let daysHtml;
+      if (diff === 0) daysHtml = `<div class="event-days is-today"><b>今天</b></div>`;
+      else if (diff > 0) daysHtml = `<div class="event-days"><b>${diff}</b><span>天后</span></div>`;
+      else daysHtml = `<div class="event-days is-past"><b>${-diff}</b><span>天前</span></div>`;
+      return `<div class="event-item" data-id="${e.id}">
+        <div class="event-row">
+          <div class="date-badge" aria-hidden="true"><span class="m">${d.getMonth() + 1}月</span><span class="d">${d.getDate()}</span></div>
+          <div class="event-info"><div class="event-title">${escapeHtml(e.title)}</div><div class="event-meta">${formatDateDot(d)} · ${weekday(d)}</div></div>
+          ${daysHtml}
+        </div>
+        <div class="event-foot">
+          <div class="event-note">${e.note ? escapeHtml(e.note) : ''}</div>
+          <button class="icon-btn" type="button" data-event-edit="${e.id}" aria-label="编辑倒数日：${escapeAttr(e.title)}"><svg class="icon" aria-hidden="true"><use href="#i-edit"/></svg></button>
+          <button class="icon-btn" type="button" data-event-delete="${e.id}" aria-label="删除倒数日：${escapeAttr(e.title)}"><svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg></button>
+        </div>
+      </div>`;
+    }).join('');
+  }
+  function openEventForm(eventId){
+    const ev = eventId ? state.events.find(e => e.id === eventId) : null;
+    const dateVal = ev ? dateKey(ev.date) : dateKey(addDays(new Date(), 7));
+    const titleVal = ev ? ev.title : '';
+    const noteVal = ev ? ev.note : '';
+    openSheet(`
+      <h3 id="overlayTitle">${ev ? '编辑倒数日' : '添加倒数日'}</h3>
+      <p class="sheet-sub">按本地自然日计算天数；今天或过去的日期也可以记录。</p>
+      <div class="field" id="evTitleField">
+        <label for="evTitle">标题</label>
+        <input id="evTitle" type="text" maxlength="30" placeholder="例如：旅行出发" value="${escapeAttr(titleVal)}" autocomplete="off">
+        <div class="field-error" id="evTitleError" role="alert" hidden><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><span>请填写标题</span></div>
+      </div>
+      <div class="field" id="evDateField">
+        <label for="evDate">目标日期</label>
+        <input id="evDate" type="date" value="${dateVal}">
+        <div class="field-error" id="evDateError" role="alert" hidden><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><span>请选择目标日期</span></div>
+      </div>
+      <div class="field" id="evNoteField">
+        <label for="evNote">备注（选填）</label>
+        <input id="evNote" type="text" maxlength="80" placeholder="写下一句提醒" value="${escapeAttr(noteVal)}" autocomplete="off">
+      </div>
+      <div class="sheet-actions">
+        <button class="btn btn-text" type="button" id="evCancel">取消</button>
+        <button class="btn btn-primary" type="button" id="evSave">保存</button>
+      </div>
+    `, function(root){
+      const title = $('#evTitle', root), date = $('#evDate', root), note = $('#evNote', root);
+      const clearError = (fieldId, errId) => { $(errId, root).hidden = true; $(fieldId, root).classList.remove('has-error'); };
+      title.addEventListener('input', () => clearError('#evTitleField', '#evTitleError'));
+      date.addEventListener('input', () => clearError('#evDateField', '#evDateError'));
+      $('#evCancel', root).addEventListener('click', closeOverlay);
+      $('#evSave', root).addEventListener('click', () => {
+        const t = title.value.trim(), dv = date.value, n = note.value.trim();
+        let ok = true;
+        if (!t) { $('#evTitleError', root).hidden = false; $('#evTitleField', root).classList.add('has-error'); ok = false; }
+        if (!dv || !/^\d{4}-\d{2}-\d{2}$/.test(dv)) { $('#evDateError', root).hidden = false; $('#evDateField', root).classList.add('has-error'); ok = false; }
+        if (!ok) { (t ? date : title).focus(); return; }
+        const parsed = parseDateKey(dv);
+        if (isNaN(parsed.getTime())) { $('#evDateError', root).hidden = false; $('#evDateField', root).classList.add('has-error'); date.focus(); return; }
+        if (ev) { ev.title = t; ev.date = parsed; ev.note = n; }
+        else state.events.push({ id: uid(), title: t, date: parsed, note: n });
+        closeOverlay();
+        renderDays();
+        showSnackbar(ev ? `已更新「${t}」` : `已添加「${t}」`);
+      });
+    });
+  }
+  function confirmDeleteEvent(id){
+    const ev = state.events.find(e => e.id === id);
+    if (!ev) return;
+    openDialog({
+      title: '删除倒数日？',
+      body: `「${escapeHtml(ev.title)}」将被永久删除，此操作无法撤销。`,
+      actions: [
+        { label: '取消', kind: 'text', onClick: closeOverlay },
+        { label: '删除', kind: 'danger', onClick: () => {
+            state.events = state.events.filter(e => e.id !== id);
+            closeOverlay();
+            renderDays();
+            showSnackbar(`已删除「${ev.title}」`);
+          }
+        }
+      ]
+    });
+  }
+
+  /* ================= Stats ================= */
+  function updateChartDetail(){
+    const todayKey = dateKey(daysData[daysData.length - 1].date);
+    const sel = daysData.find(d => dateKey(d.date) === state.selectedDayKey) || daysData[daysData.length - 1];
+    const isToday = dateKey(sel.date) === todayKey;
+    $('#chartDetail').textContent = `${isToday ? '今天 · ' : ''}${sel.date.getMonth() + 1}月${sel.date.getDate()}日 · ${sel.minutes} 分钟`;
+  }
+  function renderStats(){
+    const total = totalFocusMinutes();
+    $('#totalFocusValue').textContent = fmtDuration(total);
+    const sum = daysData.reduce((s, d) => s + d.minutes, 0);
+    const activeDays = daysData.filter(d => d.minutes > 0).length;
+    const maxDay = Math.max(60, ...daysData.map(d => d.minutes));
+    const todayKey = dateKey(daysData[daysData.length - 1].date);
+    if (!daysData.some(d => dateKey(d.date) === state.selectedDayKey)) state.selectedDayKey = todayKey;
+    const chart = $('#focusChart');
+    chart.innerHTML = daysData.map(d => {
+      const key = dateKey(d.date);
+      const selected = key === state.selectedDayKey;
+      const isToday = key === todayKey;
+      const h = d.minutes > 0 ? Math.max(3, Math.round(d.minutes / maxDay * 100)) : 0;
+      return `<button class="bar-col${d.minutes === 0 ? ' is-zero' : ''}${selected ? ' is-selected' : ''}${isToday ? ' is-today' : ''}" type="button" data-day="${key}" tabindex="${selected ? '0' : '-1'}" aria-pressed="${selected}" aria-label="${formatDateCN(d.date)}${isToday ? '，今天' : ''}，${d.minutes} 分钟"><span class="bar-fill" style="height:${h}%"></span></button>`;
+    }).join('');
+    $('#chartAxis').innerHTML = [0, 7, 14, 22, 29].map(idx =>
+      idx === 29 ? '<span class="today">今天</span>' : `<span>${formatMD(daysData[idx].date)}</span>`
+    ).join('');
+    $('#metric30').textContent = (sum / 60).toFixed(1);
+    $('#metricDays').textContent = String(activeDays);
+    $('#metricAvg').textContent = (sum / 30).toFixed(1);
+    updateChartDetail();
+    renderSettings();
+  }
+  function selectDay(key){
+    if (!daysData.some(d => dateKey(d.date) === key)) return;
+    state.selectedDayKey = key;
+    $$('.bar-col', $('#focusChart')).forEach(b => {
+      const on = b.dataset.day === key;
+      b.classList.toggle('is-selected', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.tabIndex = on ? 0 : -1;
+    });
+    updateChartDetail();
+  }
+
+  /* ================= Settings ================= */
+  function renderSettings(){
+    const s = state.settings;
+    $$('.switch', phone).forEach(sw => sw.setAttribute('aria-checked', s[sw.dataset.switch] ? 'true' : 'false'));
+    $('#soundRowSub').textContent = soundDisplayName();
+    $$('.swatch', phone).forEach(sw => {
+      const on = sw.dataset.themeId === s.theme;
+      sw.classList.toggle('is-selected', on);
+      sw.setAttribute('aria-checked', on ? 'true' : 'false');
+    });
+    $('#themeRowSub').textContent = `${THEMES[s.theme].name} · 深色模式跟随系统`;
+    $('#adjustTotalSub').textContent = `当前累计 ${fmtDuration(totalFocusMinutes())}`;
+  }
+  function openSoundSheet(){
+    const s = state.settings;
+    const rows = SOUND_OPTIONS.map(o => {
+      const selected = s.sound === o.id;
+      const sub = o.id === 'custom' ? (s.customName || '未选择文件') : o.sub;
+      const previewDisabled = o.id === 'custom' && !customAudioUrl;
+      return `<div class="sound-option">
+        <button class="sound-radio" type="button" role="radio" aria-checked="${selected}" data-sound="${o.id}">
+          <span class="radio-mark" aria-hidden="true"></span>
+          <span class="sound-radio-text"><span class="sound-radio-title">${o.title}</span><span class="sound-radio-sub">${escapeHtml(sub)}</span></span>
+        </button>
+        <button class="icon-btn sound-preview" type="button" data-preview="${o.id}" aria-label="试听${o.title}" ${previewDisabled ? 'disabled' : ''}><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></button>
+      </div>`;
+    }).join('');
+    openSheet(`
+      <h3 id="overlayTitle">提醒声音</h3>
+      <p class="sheet-sub">点选即生效。倒计时与番茄钟共用这一种提醒音，可分别关闭。</p>
+      <div role="radiogroup" aria-label="提醒声音">${rows}</div>
+      <div class="sheet-divider"></div>
+      <button class="btn btn-outlined" type="button" id="pickCustomBtn" style="margin-top:8px"><svg class="icon" aria-hidden="true"><use href="#i-upload"/></svg>${s.customName ? '重新选择本机音频' : '从本机选择音频'}</button>
+      <input type="file" id="customFileInput" accept="audio/*" hidden>
+      <p class="settings-footnote" style="margin:8px 2px 0">支持 mp3 / m4a / wav / ogg；文件仅在本机读取，不会上传。</p>
+      <div class="sheet-actions"><button class="btn btn-text" type="button" id="soundDone">完成</button></div>
+    `, function(root){
+      const fileInput = $('#customFileInput', root);
+      function refreshUI(){
+        $$('.sound-radio', root).forEach(r => r.setAttribute('aria-checked', r.dataset.sound === s.sound ? 'true' : 'false'));
+        const customSub = $('.sound-radio[data-sound="custom"] .sound-radio-sub', root);
+        if (customSub) customSub.textContent = s.customName || '未选择文件';
+        const customPreview = $('[data-preview="custom"]', root);
+        if (customPreview) customPreview.disabled = !customAudioUrl;
+        const pickBtn = $('#pickCustomBtn', root);
+        if (pickBtn) pickBtn.innerHTML = `<svg class="icon" aria-hidden="true"><use href="#i-upload"/></svg>${s.customName ? '重新选择本机音频' : '从本机选择音频'}`;
+        renderSettings();
+      }
+      root.querySelectorAll('.sound-radio').forEach(r => r.addEventListener('click', () => {
+        const id = r.dataset.sound;
+        if (id === 'custom' && !customAudioUrl) { fileInput.click(); return; }
+        stopCustomAudio();
+        s.sound = id;
+        refreshUI();
+      }));
+      root.querySelectorAll('[data-preview]').forEach(b => b.addEventListener('click', () => {
+        const id = b.dataset.preview;
+        if (id === 'custom') playCustomAudio();
+        else { stopCustomAudio(); playBuiltIn(id); }
+      }));
+      $('#pickCustomBtn', root).addEventListener('click', () => fileInput.click());
+      fileInput.addEventListener('change', () => {
+        const file = fileInput.files && fileInput.files[0];
+        if (!file) return;
+        if (customAudioUrl) URL.revokeObjectURL(customAudioUrl);
+        customAudioUrl = URL.createObjectURL(file);
+        customAudioEl = null;
+        s.customName = file.name;
+        s.sound = 'custom';
+        stopCustomAudio();
+        refreshUI();
+      });
+      $('#soundDone', root).addEventListener('click', closeOverlay);
+    });
+  }
+  function openAdjustDialog(){
+    const total = totalFocusMinutes();
+    const h = Math.floor(total / 60), m = total % 60;
+    openDialog({
+      title: '调整总专注时长',
+      bodyHtml: `<p class="dialog-body">直接设定历史累计总时长。它不会改动最近 30 天的每日记录，之后的新专注会继续叠加。</p>
+        <div class="field-row" style="margin-top:16px">
+          <div class="field" id="adjHourField"><label for="adjHour">小时</label><input id="adjHour" type="text" inputmode="numeric" maxlength="5" value="${h}" autocomplete="off"></div>
+          <div class="field" id="adjMinField"><label for="adjMin">分钟</label><input id="adjMin" type="text" inputmode="numeric" maxlength="2" value="${String(m).padStart(2, '0')}" autocomplete="off"></div>
+        </div>
+        <div class="field-error" id="adjError" role="alert" hidden><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><span id="adjErrorText">请输入 0–99999 的整数小时，分钟 0–59</span></div>`,
+      actions: [
+        { label: '取消', kind: 'text', onClick: closeOverlay },
+        { label: '保存', kind: 'primary', onClick: () => {} }
+      ],
+      onMount: function(root){
+        const hourInput = $('#adjHour', root), minInput = $('#adjMin', root), err = $('#adjError', root), errText = $('#adjErrorText', root);
+        const saveBtn = root.querySelector('[data-action-index="1"]');
+        function validate(){
+          const hv = hourInput.value.trim(), mv = minInput.value.trim();
+          let msg = '';
+          if (!/^\d+$/.test(hv) || !/^\d+$/.test(mv)) msg = '请输入非负整数小时与分钟';
+          else {
+            const hh = Number(hv), mm = Number(mv);
+            if (hh > 99999) msg = '小时不能超过 99999';
+            else if (mm > 59) msg = '分钟需在 0–59 之间';
+          }
+          err.hidden = !msg;
+          errText.textContent = msg || '';
+          const hBad = !/^\d+$/.test(hv) || Number(hv) > 99999;
+          const mBad = !/^\d+$/.test(mv) || Number(mv) > 59;
+          $('#adjHourField', root).classList.toggle('has-error', !!msg && hBad);
+          $('#adjMinField', root).classList.toggle('has-error', !!msg && mBad);
+          return !msg;
+        }
+        saveBtn.addEventListener('click', () => {
+          if (!validate()) {
+            const bad = $('#adjHourField', root).classList.contains('has-error') ? hourInput : minInput;
+            bad.focus();
+            return;
+          }
+          const newTotal = Number(hourInput.value.trim()) * 60 + Number(minInput.value.trim());
+          state.settings.offsetMin = newTotal - totalRecordedMinutes();
+          closeOverlay();
+          renderStats();
+          showSnackbar('总专注时长已更新');
+        });
+        [hourInput, minInput].forEach(inp => inp.addEventListener('input', () => { if (!err.hidden) validate(); }));
+        [hourInput, minInput].forEach(inp => inp.addEventListener('keydown', e => {
+          if (e.key === 'Enter') { e.preventDefault(); saveBtn.click(); }
+        }));
+        validate();
+      }
+    });
+  }
+
+  /* ================= Navigation & review panel ================= */
+  const PAGE_TITLES = { focus: '专注', days: '倒数日', stats: '统计', settings: '设置' };
+  const PAGE_NOTES = {
+    focus: {
+      kicker: '当前预览 / 专注',
+      title: '三种模式，一屏完成',
+      desc: '分段按钮切换模式；环形进度围住唯一的大号数字，主按钮始终只有一个。',
+      try: [
+        '点按分段按钮切换倒计时 / 番茄钟 / 正计时；计时开始后，其余模式会被禁用。',
+        '空闲时点「调整时长」：倒计时按小时 + 分钟设定，番茄钟四项都可调。',
+        '开始计时后切到「统计」或「设置」，计时不会中断；到点会弹出对话框并播放提醒（若已开启）。'
+      ],
+      tags: ['Segmented button', 'Circular progress', 'Filled / Outlined button', 'Modal bottom sheet']
+    },
+    days: {
+      kicker: '当前预览 / 倒数日',
+      title: '把值得期待的日子放在一起',
+      desc: '一个列表容器承载所有事件，每行只保留日期徽章、标题、剩余天数和两个图标按钮。',
+      try: [
+        '点右下角「添加倒数日」，填写标题、日期与备注；标题为空时会在原地报错并保留输入。',
+        '点某一行底部的铅笔或垃圾桶图标编辑 / 删除；删除前会先弹出确认对话框。',
+        '把事件全部删完，可以看到空状态与主按钮。'
+      ],
+      tags: ['List + divider', 'Extended FAB', 'Date field', 'Dialog', 'Snackbar']
+    },
+    stats: {
+      kicker: '当前预览 / 统计',
+      title: '累计投入与 30 天节奏',
+      desc: '总专注时长放在最上方；下方 30 根柱子里，今天用主色、圆点与「今天」轴标同时强调。',
+      try: [
+        '点任意一根柱子，详情行会显示日期与分钟数；键盘聚焦后可用左右方向键切换。',
+        '去专注页完成一次计时（或结束一次满 1 分钟的正计时），今天的柱子会立即长高。',
+        '去设置里校准总时长，再回来对比：总时长变化，30 天图不变。'
+      ],
+      tags: ['Selectable bar chart', 'Summary metrics', 'Empty state']
+    },
+    settings: {
+      kicker: '当前预览 / 设置',
+      title: '即时生效，不堆保存按钮',
+      desc: '两个提醒开关互相独立；提醒声音与主题色点选即生效；只有总时长校准需要对话框内保存。',
+      try: [
+        '关掉「倒计时提醒」或「番茄钟提醒」，对应计时完成时不再播放声音。',
+        '打开「提醒声音」试听三种内置音，或从本机选择一个音频文件。',
+        '点不同色板，整个原型与下方视觉系统色板即时换肤；再点「调整总专注时长」改一个数值。'
+      ],
+      tags: ['Switch', 'Radio + preview', 'Color swatches', 'Dialog', 'Snackbar']
+    }
+  };
+  function renderReviewPanel(page){
+    const n = PAGE_NOTES[page];
+    if (!n) return;
+    $('#reviewDynamic').innerHTML = `<div class="panel-kicker">${n.kicker}</div><h3>${n.title}</h3><p>${n.desc}</p>
+      <div class="panel-block"><h4>可以试试</h4><ul class="panel-list">${n.try.map(t => `<li><span class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span><span>${t}</span></li>`).join('')}</ul></div>
+      <div class="panel-block"><h4>涉及组件</h4><div class="tag-row">${n.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div></div>`;
+  }
+  function navigateTo(page){
+    if (page === state.page) return;
+    state.page = page;
+    $$('.rail-item', phone).forEach(btn => {
+      const on = btn.dataset.nav === page;
+      btn.classList.toggle('is-selected', on);
+      if (on) btn.setAttribute('aria-current', 'page');
+      else btn.removeAttribute('aria-current');
+    });
+    $$('.page', phone).forEach(sec => { sec.hidden = sec.dataset.page !== page; });
+    $('#pageTitle').textContent = PAGE_TITLES[page];
+    $('#addEventBtn').hidden = page !== 'days';
+    $('#pageScroll').scrollTop = 0;
+    renderReviewPanel(page);
+    if (page === 'focus') renderFocus();
+    if (page === 'days') renderDays();
+    if (page === 'stats') renderStats();
+    if (page === 'settings') renderSettings();
+  }
+
+  /* ================= Copy approval template ================= */
+  async function copyApproval(){
+    const text = $('#approvalTemplate').textContent.trim();
+    let ok = false;
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+        ok = true;
+      }
+    } catch (e) {}
+    if (!ok) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      ta.remove();
+    }
+    const label = $('#copyApprovalText');
+    label.textContent = ok ? '已复制' : '请手动复制';
+    setTimeout(() => { label.textContent = '复制审批回复'; }, 2000);
+  }
+
+  /* ================= Bind events ================= */
+  function bindEvents(){
+    // Rail navigation
+    $$('.rail-item', phone).forEach(btn => btn.addEventListener('click', () => navigateTo(btn.dataset.nav)));
+
+    // Focus modes
+    $('#modeGroup').addEventListener('click', e => {
+      const btn = e.target.closest('.seg-btn');
+      if (!btn || btn.disabled) return;
+      setMode(btn.dataset.mode);
+    });
+    $('#modeGroup').addEventListener('keydown', e => {
+      if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.key)) return;
+      e.preventDefault();
+      const btns = $$('.seg-btn', e.currentTarget).filter(b => !b.disabled);
+      const cur = btns.indexOf(document.activeElement);
+      if (cur < 0) return;
+      const dir = (e.key === 'ArrowRight' || e.key === 'ArrowDown') ? 1 : -1;
+      const next = btns[(cur + dir + btns.length) % btns.length];
+      next.focus();
+      if (next.dataset.mode !== state.mode) setMode(next.dataset.mode);
+    });
+    $('#primaryTimerBtn').addEventListener('click', startOrTogglePrimary);
+    $('#secondaryTimerBtn').addEventListener('click', secondaryTimerAction);
+
+    // Days
+    $('#addEventBtn').addEventListener('click', () => openEventForm(null));
+    $('#emptyAddBtn').addEventListener('click', () => openEventForm(null));
+    $('#daysList').addEventListener('click', e => {
+      const editBtn = e.target.closest('[data-event-edit]');
+      if (editBtn) { openEventForm(editBtn.dataset.eventEdit); return; }
+      const delBtn = e.target.closest('[data-event-delete]');
+      if (delBtn) confirmDeleteEvent(delBtn.dataset.eventDelete);
+    });
+
+    // Stats chart
+    const chart = $('#focusChart');
+    chart.addEventListener('click', e => {
+      const btn = e.target.closest('.bar-col');
+      if (btn) selectDay(btn.dataset.day);
+    });
+    chart.addEventListener('keydown', e => {
+      const keys = ['ArrowLeft', 'ArrowRight', 'Home', 'End'];
+      if (!keys.includes(e.key)) return;
+      e.preventDefault();
+      const bars = $$('.bar-col', chart);
+      const idx = bars.indexOf(document.activeElement);
+      if (idx < 0) return;
+      let nextIdx = idx;
+      if (e.key === 'ArrowLeft') nextIdx = Math.max(0, idx - 1);
+      else if (e.key === 'ArrowRight') nextIdx = Math.min(bars.length - 1, idx + 1);
+      else if (e.key === 'Home') nextIdx = 0;
+      else if (e.key === 'End') nextIdx = bars.length - 1;
+      const next = bars[nextIdx];
+      if (next) { next.focus(); selectDay(next.dataset.day); }
+    });
+
+    // Settings switches
+    $$('.switch', phone).forEach(sw => sw.addEventListener('click', () => {
+      const key = sw.dataset.switch;
+      state.settings[key] = !state.settings[key];
+      renderSettings();
+      renderFocus();
+      const label = key === 'soundCountdown' ? '倒计时提醒' : '番茄钟提醒';
+      showSnackbar(`已${state.settings[key] ? '开启' : '关闭'}${label}`);
+    }));
+    $('#soundRow').addEventListener('click', openSoundSheet);
+    $('#adjustTotalRow').addEventListener('click', openAdjustDialog);
+
+    // Theme swatches
+    const swatches = $$('.swatch', phone);
+    function chooseTheme(id){
+      if (state.settings.theme === id) return;
+      state.settings.theme = id;
+      currentTheme = id;
+      applyPhoneTheme();
+      renderSettings();
+      showSnackbar(`主题色已切换为「${THEMES[id].name}」`);
+    }
+    swatches.forEach(sw => sw.addEventListener('click', () => chooseTheme(sw.dataset.themeId)));
+    $('#swatches').addEventListener('keydown', e => {
+      if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.key)) return;
+      e.preventDefault();
+      const cur = swatches.indexOf(document.activeElement);
+      if (cur < 0) return;
+      const dir = (e.key === 'ArrowRight' || e.key === 'ArrowDown') ? 1 : -1;
+      const next = swatches[(cur + dir + swatches.length) % swatches.length];
+      next.focus();
+      chooseTheme(next.dataset.themeId);
+    });
+
+    // Document theme preview
+    $('#docThemeToggle').addEventListener('click', () => setDocMode(currentMode === 'dark' ? 'light' : 'dark'));
+
+    // Copy approval
+    $('#copyApprovalBtn').addEventListener('click', copyApproval);
+  }
+
+  function fitPrototype(){
+    const col = document.querySelector('.phone-col');
+    const frame = document.querySelector('.phone-frame');
+    if (!col || !frame) return;
+    if (window.innerWidth <= 760) {
+      const avail = col.clientWidth;
+      const scale = Math.min(1, Math.max(0.6, (avail - 2) / 376));
+      frame.style.zoom = scale.toFixed(3);
+    } else {
+      frame.style.zoom = '';
+    }
+  }
+  window.addEventListener('resize', fitPrototype);
+
+  /* ================= Init ================= */
+  setDocMode('light');
+  fitPrototype();
+  bindEvents();
+  renderDays();
+  renderStats();
+  renderFocus();
+  renderSettings();
+  renderReviewPanel('focus');
+  $('#addEventBtn').hidden = true;
+  setInterval(tick, 200);
+})();
+</script>
+</body>
+</html>
